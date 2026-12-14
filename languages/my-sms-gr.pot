@@ -1,0 +1,1379 @@
+# Copyright (C) 2026 JK Software
+# This file is distributed under the GPL v2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: my-sms.gr – SMS & Viber Notifications for WooCommerce 1.2.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/my-sms-gr\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-12T13:56:35+02:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: my-sms-gr\n"
+
+#. Plugin Name of the plugin
+#: my-sms-gr.php
+#: admin/class-my-sms-wc-admin.php:136
+#: includes/class-my-sms-wc-consent.php:391
+msgid "my-sms.gr – SMS & Viber Notifications for WooCommerce"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: my-sms-gr.php
+msgid "https://my-sms.gr/"
+msgstr ""
+
+#. Description of the plugin
+#: my-sms-gr.php
+msgid "Send SMS and Viber messages to WooCommerce customers and run consent-based marketing campaigns through my-sms.gr."
+msgstr ""
+
+#. Author of the plugin
+#: my-sms-gr.php
+msgid "JK Software"
+msgstr ""
+
+#. Author URI of the plugin
+#: my-sms-gr.php
+msgid "https://jksoftware.gr/"
+msgstr ""
+
+#: admin/class-my-sms-wc-admin.php:61
+#: admin/class-my-sms-wc-admin.php:62
+msgid "my-sms"
+msgstr ""
+
+#: admin/class-my-sms-wc-admin.php:76
+msgid "Settings"
+msgstr ""
+
+#: admin/class-my-sms-wc-admin.php:107
+#: admin/class-my-sms-wc-settings-page.php:310
+msgid "Connection"
+msgstr ""
+
+#: admin/class-my-sms-wc-admin.php:108
+msgid "Customer notifications"
+msgstr ""
+
+#: admin/class-my-sms-wc-admin.php:109
+msgid "Admin notifications"
+msgstr ""
+
+#: admin/class-my-sms-wc-admin.php:110
+msgid "Campaigns"
+msgstr ""
+
+#: admin/class-my-sms-wc-admin.php:111
+msgid "Contacts & Segments"
+msgstr ""
+
+#: admin/class-my-sms-wc-admin.php:133
+msgid "You are not allowed to access this page."
+msgstr ""
+
+#: admin/class-my-sms-wc-admin.php:196
+msgid "characters"
+msgstr ""
+
+#: admin/class-my-sms-wc-admin.php:197
+msgid "SMS parts"
+msgstr ""
+
+#: admin/class-my-sms-wc-admin.php:198
+msgid "SMS part"
+msgstr ""
+
+#: admin/class-my-sms-wc-admin.php:199
+msgid "Unicode"
+msgstr ""
+
+#: admin/class-my-sms-wc-admin.php:200
+msgid "Too long"
+msgstr ""
+
+#: admin/class-my-sms-wc-admin.php:201
+msgid "Sending..."
+msgstr ""
+
+#: admin/class-my-sms-wc-admin.php:202
+msgid "Request failed. Please try again."
+msgstr ""
+
+#: admin/class-my-sms-wc-admin.php:203
+msgid "Counting..."
+msgstr ""
+
+#: admin/class-my-sms-wc-admin.php:204
+msgid "Loading meta keys…"
+msgstr ""
+
+#: admin/class-my-sms-wc-admin.php:205
+msgid "No meta keys found on recent orders."
+msgstr ""
+
+#: admin/class-my-sms-wc-admin.php:206
+msgid "The meta keys could not be loaded."
+msgstr ""
+
+#. translators: 1: meta key, 2: sample value, 3: number of orders.
+#: admin/class-my-sms-wc-admin.php:208
+#, php-format
+msgid "%1$s — e.g. %2$s (%3$d orders)"
+msgstr ""
+
+#. translators: 1: meta key, 2: number of orders.
+#: admin/class-my-sms-wc-admin.php:210
+#, php-format
+msgid "%1$s (%2$d orders)"
+msgstr ""
+
+#: admin/class-my-sms-wc-admin.php:211
+#: admin/class-my-sms-wc-settings-page.php:262
+msgid "Choose from your recent orders…"
+msgstr ""
+
+#. translators: %s: example tracking link.
+#: admin/class-my-sms-wc-admin.php:213
+#, php-format
+msgid "Example link: %s"
+msgstr ""
+
+#: admin/class-my-sms-wc-admin.php:214
+msgid "The link of the detected courier plugin is used."
+msgstr ""
+
+#: admin/class-my-sms-wc-campaigns-page.php:37
+#: admin/class-my-sms-wc-campaigns-page.php:197
+#: admin/class-my-sms-wc-campaigns-page.php:228
+#: admin/class-my-sms-wc-order-metabox.php:96
+#: admin/class-my-sms-wc-settings-page.php:37
+#: admin/class-my-sms-wc-settings-page.php:103
+#: admin/class-my-sms-wc-sync-page.php:35
+#: includes/class-my-sms-wc-notices.php:236
+msgid "You are not allowed to do this."
+msgstr ""
+
+#: admin/class-my-sms-wc-campaigns-page.php:75
+msgid "Only draft campaigns can be edited."
+msgstr ""
+
+#: admin/class-my-sms-wc-campaigns-page.php:82
+msgid "Give the campaign a name."
+msgstr ""
+
+#: admin/class-my-sms-wc-campaigns-page.php:84
+msgid "Write the campaign message."
+msgstr ""
+
+#: admin/class-my-sms-wc-campaigns-page.php:86
+msgid "The message is too long. The unsubscribe link takes about 30 characters of the 1000 character limit."
+msgstr ""
+
+#: admin/class-my-sms-wc-campaigns-page.php:88
+msgid "The message uses variables that are not available in campaigns. Use only {first_name}, {last_name} and {shop_name}."
+msgstr ""
+
+#: admin/class-my-sms-wc-campaigns-page.php:108
+msgid "Campaign saved. Review it and press Start when you are ready."
+msgstr ""
+
+#: admin/class-my-sms-wc-campaigns-page.php:143
+msgid "Campaign started. Messages are sent in the background in small batches."
+msgstr ""
+
+#: admin/class-my-sms-wc-campaigns-page.php:150
+msgid "Campaign paused."
+msgstr ""
+
+#: admin/class-my-sms-wc-campaigns-page.php:154
+msgid "Campaign resumed."
+msgstr ""
+
+#: admin/class-my-sms-wc-campaigns-page.php:158
+msgid "Campaign cancelled."
+msgstr ""
+
+#: admin/class-my-sms-wc-campaigns-page.php:164
+msgid "Campaign deleted."
+msgstr ""
+
+#: admin/class-my-sms-wc-campaigns-page.php:166
+msgid "Pause or cancel a running campaign before deleting it."
+msgstr ""
+
+#. translators: %d: number of matching subscribers.
+#: admin/class-my-sms-wc-campaigns-page.php:205
+#, php-format
+msgid "%d subscriber matches. Some may have unsubscribed through the link and will be skipped for free."
+msgid_plural "%d subscribers match. Some may have unsubscribed through the link and will be skipped for free."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: matching subscribers among the checked ones, 2: number of checked subscribers, 3: total subscribers.
+#: admin/class-my-sms-wc-campaigns-page.php:211
+#, php-format
+msgid "%1$d of the first %2$d subscribers match (%3$d subscribers in total). The final audience is built when the campaign starts."
+msgstr ""
+
+#: admin/class-my-sms-wc-campaigns-page.php:233
+#: admin/class-my-sms-wc-campaigns-page.php:278
+msgid "Campaign not found."
+msgstr ""
+
+#: admin/class-my-sms-wc-campaigns-page.php:300
+msgid "Add your API token on the Connection tab to use campaigns."
+msgstr ""
+
+#: admin/class-my-sms-wc-campaigns-page.php:301
+msgid "Campaigns are disabled: your my-sms.gr account does not support marketing messages with an unsubscribe link yet. Marketing messages are never sent without that link. Try again after the service is updated."
+msgstr ""
+
+#: admin/class-my-sms-wc-campaigns-page.php:302
+msgid "Campaigns are disabled: the API token was rejected."
+msgstr ""
+
+#: admin/class-my-sms-wc-campaigns-page.php:303
+msgid "Campaigns are disabled: the my-sms.gr API could not be reached to check marketing support."
+msgstr ""
+
+#: admin/class-my-sms-wc-campaigns-page.php:309
+msgid "Check again"
+msgstr ""
+
+#: admin/class-my-sms-wc-campaigns-page.php:325
+#: admin/class-my-sms-wc-campaigns-page.php:384
+msgid "New campaign"
+msgstr ""
+
+#: admin/class-my-sms-wc-campaigns-page.php:328
+msgid "Campaigns go only to customers who ticked the marketing opt-in box. Every message carries an unsubscribe link added by my-sms.gr."
+msgstr ""
+
+#: admin/class-my-sms-wc-campaigns-page.php:332
+#: admin/class-my-sms-wc-campaigns-page.php:391
+#: admin/class-my-sms-wc-campaigns-page.php:578
+#: admin/class-my-sms-wc-sync-page.php:272
+#: admin/class-my-sms-wc-sync-page.php:376
+msgid "Name"
+msgstr ""
+
+#: admin/class-my-sms-wc-campaigns-page.php:333
+#: admin/class-my-sms-wc-campaigns-page.php:579
+#: includes/class-my-sms-wc-consent.php:458
+msgid "Status"
+msgstr ""
+
+#: admin/class-my-sms-wc-campaigns-page.php:334
+#: admin/class-my-sms-wc-campaigns-page.php:495
+#: admin/class-my-sms-wc-campaigns-page.php:553
+#: admin/class-my-sms-wc-settings-page.php:499
+msgid "Recipients"
+msgstr ""
+
+#: admin/class-my-sms-wc-campaigns-page.php:335
+#: admin/class-my-sms-wc-campaigns-page.php:496
+#: admin/class-my-sms-wc-campaigns-page.php:556
+#: admin/class-my-sms-wc-sync-page.php:259
+msgid "Sent"
+msgstr ""
+
+#: admin/class-my-sms-wc-campaigns-page.php:336
+#: admin/class-my-sms-wc-campaigns-page.php:497
+#: admin/class-my-sms-wc-campaigns-page.php:557
+#: admin/class-my-sms-wc-sync-page.php:339
+msgid "Skipped"
+msgstr ""
+
+#: admin/class-my-sms-wc-campaigns-page.php:337
+#: admin/class-my-sms-wc-campaigns-page.php:498
+#: admin/class-my-sms-wc-campaigns-page.php:558
+#: admin/class-my-sms-wc-sync-page.php:260
+msgid "Failed"
+msgstr ""
+
+#: admin/class-my-sms-wc-campaigns-page.php:338
+msgid "Created"
+msgstr ""
+
+#: admin/class-my-sms-wc-campaigns-page.php:343
+msgid "No campaigns yet."
+msgstr ""
+
+#: admin/class-my-sms-wc-campaigns-page.php:384
+msgid "Edit campaign"
+msgstr ""
+
+#: admin/class-my-sms-wc-campaigns-page.php:395
+#: admin/class-my-sms-wc-order-metabox.php:73
+#: admin/class-my-sms-wc-settings-page.php:381
+msgid "Message"
+msgstr ""
+
+#: admin/class-my-sms-wc-campaigns-page.php:400
+msgid "The unsubscribe link is added automatically at the end and uses about 30 characters."
+msgstr ""
+
+#: admin/class-my-sms-wc-campaigns-page.php:404
+msgid "Order date range"
+msgstr ""
+
+#: admin/class-my-sms-wc-campaigns-page.php:406
+msgid "From"
+msgstr ""
+
+#: admin/class-my-sms-wc-campaigns-page.php:409
+msgid "To"
+msgstr ""
+
+#: admin/class-my-sms-wc-campaigns-page.php:411
+msgid "Only customers with an order in this period. Leave empty for no limit."
+msgstr ""
+
+#: admin/class-my-sms-wc-campaigns-page.php:415
+msgid "Minimum total spent"
+msgstr ""
+
+#: admin/class-my-sms-wc-campaigns-page.php:419
+msgid "Minimum number of orders"
+msgstr ""
+
+#: admin/class-my-sms-wc-campaigns-page.php:423
+msgid "Counted order statuses"
+msgstr ""
+
+#: admin/class-my-sms-wc-campaigns-page.php:428
+msgid "Used together with the date range, minimum total and minimum orders above. Without those filters every subscriber is included."
+msgstr ""
+
+#: admin/class-my-sms-wc-campaigns-page.php:432
+msgid "Audience"
+msgstr ""
+
+#: admin/class-my-sms-wc-campaigns-page.php:434
+msgid "Preview audience"
+msgstr ""
+
+#: admin/class-my-sms-wc-campaigns-page.php:439
+msgid "Save draft"
+msgstr ""
+
+#: admin/class-my-sms-wc-campaigns-page.php:467
+msgid "All campaigns"
+msgstr ""
+
+#: admin/class-my-sms-wc-campaigns-page.php:470
+msgid "Status:"
+msgstr ""
+
+#. translators: 1: date from, 2: date to, 3: minimum total, 4: minimum orders.
+#: admin/class-my-sms-wc-campaigns-page.php:482
+#, php-format
+msgid "Filters: from %1$s to %2$s, minimum spent %3$s, minimum orders %4$s."
+msgstr ""
+
+#: admin/class-my-sms-wc-campaigns-page.php:499
+#: admin/class-my-sms-wc-campaigns-page.php:559
+#: admin/class-my-sms-wc-sync-page.php:258
+msgid "Waiting"
+msgstr ""
+
+#: admin/class-my-sms-wc-campaigns-page.php:514
+msgid "Edit"
+msgstr ""
+
+#: admin/class-my-sms-wc-campaigns-page.php:516
+msgid "Start campaign"
+msgstr ""
+
+#: admin/class-my-sms-wc-campaigns-page.php:520
+msgid "Pause"
+msgstr ""
+
+#: admin/class-my-sms-wc-campaigns-page.php:523
+msgid "Resume"
+msgstr ""
+
+#: admin/class-my-sms-wc-campaigns-page.php:526
+msgid "Cancel"
+msgstr ""
+
+#: admin/class-my-sms-wc-campaigns-page.php:529
+#: admin/class-my-sms-wc-sync-page.php:297
+msgid "Delete"
+msgstr ""
+
+#: admin/class-my-sms-wc-campaigns-page.php:555
+msgid "All"
+msgstr ""
+
+#: admin/class-my-sms-wc-campaigns-page.php:577
+#: includes/class-my-sms-wc-consent.php:454
+msgid "Phone"
+msgstr ""
+
+#: admin/class-my-sms-wc-campaigns-page.php:580
+msgid "Details"
+msgstr ""
+
+#: admin/class-my-sms-wc-order-metabox.php:34
+msgid "my-sms: send message"
+msgstr ""
+
+#: admin/class-my-sms-wc-order-metabox.php:55
+msgid "This order has no valid Greek mobile number (69XXXXXXXX), so no message can be sent."
+msgstr ""
+
+#: admin/class-my-sms-wc-order-metabox.php:59
+msgid "Add your API token in WooCommerce > my-sms first."
+msgstr ""
+
+#. translators: %s: phone number.
+#: admin/class-my-sms-wc-order-metabox.php:68
+#, php-format
+msgid "To: %s"
+msgstr ""
+
+#: admin/class-my-sms-wc-order-metabox.php:78
+msgid "Send"
+msgstr ""
+
+#: admin/class-my-sms-wc-order-metabox.php:100
+msgid "Order not found."
+msgstr ""
+
+#: admin/class-my-sms-wc-order-metabox.php:106
+msgid "Write a message first."
+msgstr ""
+
+#: admin/class-my-sms-wc-order-metabox.php:109
+msgid "a manual message"
+msgstr ""
+
+#: admin/class-my-sms-wc-order-metabox.php:111
+msgid "Message sent. See the order notes for details."
+msgstr ""
+
+#: admin/class-my-sms-wc-order-metabox.php:114
+#: includes/class-my-sms-wc-api-client.php:315
+msgid "The same text was already sent to this number within the last hour."
+msgstr ""
+
+#. translators: 1: balance, 2: number of sender names.
+#: admin/class-my-sms-wc-settings-page.php:115
+#, php-format
+msgid "Connection successful. Balance: %1$s. Sender names found: %2$d."
+msgstr ""
+
+#: admin/class-my-sms-wc-settings-page.php:193
+msgid "API token"
+msgstr ""
+
+#. translators: %s: masked token.
+#: admin/class-my-sms-wc-settings-page.php:201
+#, php-format
+msgid "A token is saved (%s). Leave empty to keep it."
+msgstr ""
+
+#: admin/class-my-sms-wc-settings-page.php:205
+msgid "Paste the API token from your my-sms.gr account (API section)."
+msgstr ""
+
+#: admin/class-my-sms-wc-settings-page.php:210
+msgid "Remove the saved token"
+msgstr ""
+
+#: admin/class-my-sms-wc-settings-page.php:215
+msgid "Sender name"
+msgstr ""
+
+#: admin/class-my-sms-wc-settings-page.php:219
+msgid "First available sender"
+msgstr ""
+
+#. translators: %s: error message.
+#: admin/class-my-sms-wc-settings-page.php:231
+#, php-format
+msgid "Sender names could not be loaded: %s"
+msgstr ""
+
+#. translators: %s: error message.
+#: admin/class-my-sms-wc-settings-page.php:232
+msgid "Save a valid token to load your sender names."
+msgstr ""
+
+#: admin/class-my-sms-wc-settings-page.php:239
+msgid "Channel"
+msgstr ""
+
+#: admin/class-my-sms-wc-settings-page.php:242
+#: includes/class-my-sms-wc-order-notifications.php:304
+msgid "SMS"
+msgstr ""
+
+#: admin/class-my-sms-wc-settings-page.php:243
+msgid "Viber"
+msgstr ""
+
+#: admin/class-my-sms-wc-settings-page.php:244
+msgid "Viber with SMS fallback"
+msgstr ""
+
+#: admin/class-my-sms-wc-settings-page.php:249
+msgid "Low balance warning"
+msgstr ""
+
+#: admin/class-my-sms-wc-settings-page.php:252
+msgid "Show an admin notice when the balance drops below this amount."
+msgstr ""
+
+#: admin/class-my-sms-wc-settings-page.php:256
+msgid "Tracking number meta key"
+msgstr ""
+
+#: admin/class-my-sms-wc-settings-page.php:261
+msgid "Tracking number meta keys found on your recent orders"
+msgstr ""
+
+#: admin/class-my-sms-wc-settings-page.php:264
+msgid "Optional order meta key holding the tracking number, used by the {tracking_number} variable. The list shows the meta keys of your last 20 orders with a sample value. Leave empty for automatic detection: WooCommerce Shipment Tracking and the courier plugins listed below are detected automatically."
+msgstr ""
+
+#: admin/class-my-sms-wc-settings-page.php:268
+msgid "Tracking link template"
+msgstr ""
+
+#: admin/class-my-sms-wc-settings-page.php:271
+msgid "Automatic (from the detected courier plugin)"
+msgstr ""
+
+#: admin/class-my-sms-wc-settings-page.php:275
+msgid "Custom link"
+msgstr ""
+
+#. translators: %s: comma separated list of courier names.
+#: admin/class-my-sms-wc-settings-page.php:284
+#, php-format
+msgid "Link used by the {tracking_url} variable when the courier plugin gives only a number. Pick a ready courier link or write your own and put {tracking_number} where the number goes; your own link overrides the ready one. Leave empty to use the link of the detected courier plugin. {tracking_url} stays empty when the order has no tracking number. Courier plugins detected automatically: %s."
+msgstr ""
+
+#: admin/class-my-sms-wc-settings-page.php:293
+msgid "Marketing opt-in text"
+msgstr ""
+
+#: admin/class-my-sms-wc-settings-page.php:296
+msgid "Label of the unchecked checkbox shown at checkout and in My Account. Leave empty for the default text."
+msgstr ""
+
+#: admin/class-my-sms-wc-settings-page.php:300
+msgid "Uninstall"
+msgstr ""
+
+#: admin/class-my-sms-wc-settings-page.php:302
+msgid "Delete all plugin data (settings, consent registry, campaigns) when the plugin is deleted"
+msgstr ""
+
+#. translators: %s: account balance.
+#: admin/class-my-sms-wc-settings-page.php:316
+#, php-format
+msgid "Current balance: %s"
+msgstr ""
+
+#: admin/class-my-sms-wc-settings-page.php:325
+msgid "Test connection"
+msgstr ""
+
+#. translators: 1: SMS sender name, 2: Viber sender name.
+#: admin/class-my-sms-wc-settings-page.php:342
+#, php-format
+msgid "%1$s (Viber: %2$s)"
+msgstr ""
+
+#: admin/class-my-sms-wc-settings-page.php:356
+msgid "Send a message to the customer when an order reaches a status. Each status sends at most one message per order. Statuses are disabled until you enable them."
+msgstr ""
+
+#. translators: 1: multilingual plugin name, 2: default language name, 3: default language code.
+#: admin/class-my-sms-wc-settings-page.php:365
+#, php-format
+msgid "%1$s detected. The main message is used for %2$s (%3$s) and for languages without a translation. Add translations under each message."
+msgstr ""
+
+#: admin/class-my-sms-wc-settings-page.php:379
+#: includes/class-my-sms-wc-template.php:59
+#: includes/class-my-sms-wc-template.php:130
+msgid "Order status"
+msgstr ""
+
+#: admin/class-my-sms-wc-settings-page.php:380
+#: admin/class-my-sms-wc-settings-page.php:456
+#: admin/class-my-sms-wc-settings-page.php:510
+#: admin/class-my-sms-wc-sync-page.php:228
+#: admin/class-my-sms-wc-sync-page.php:243
+msgid "Enabled"
+msgstr ""
+
+#. translators: %s: order status name.
+#: admin/class-my-sms-wc-settings-page.php:393
+#, php-format
+msgid "Enable messages for %s"
+msgstr ""
+
+#. translators: %d: number of languages with a translation.
+#: admin/class-my-sms-wc-settings-page.php:408
+#: admin/class-my-sms-wc-settings-page.php:467
+#, php-format
+msgid "Translations (%d filled)"
+msgstr ""
+
+#: admin/class-my-sms-wc-settings-page.php:417
+#: admin/class-my-sms-wc-settings-page.php:476
+msgid "Empty: the main message is used."
+msgstr ""
+
+#: admin/class-my-sms-wc-settings-page.php:428
+msgid "Available variables"
+msgstr ""
+
+#: admin/class-my-sms-wc-settings-page.php:429
+msgid "Click a variable to insert it into the message you are editing."
+msgstr ""
+
+#: admin/class-my-sms-wc-settings-page.php:431
+msgid "Other messages to the customer"
+msgstr ""
+
+#: admin/class-my-sms-wc-settings-page.php:502
+msgid "Greek mobile numbers, one per line or separated by commas."
+msgstr ""
+
+#: admin/class-my-sms-wc-sync-page.php:67
+msgid "no consent"
+msgstr ""
+
+#: admin/class-my-sms-wc-sync-page.php:68
+msgid "blocked number"
+msgstr ""
+
+#. translators: %d: number of withdrawals.
+#: admin/class-my-sms-wc-sync-page.php:82
+#, php-format
+msgid "%d consent withdrawal could not be delivered to my-sms.gr yet. It keeps being retried (at most once a day). Check the API token and the connection."
+msgid_plural "%d consent withdrawals could not be delivered to my-sms.gr yet. They keep being retried (at most once a day). Check the API token and the connection."
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin/class-my-sms-wc-sync-page.php:103
+msgid "Settings saved."
+msgstr ""
+
+#: admin/class-my-sms-wc-sync-page.php:116
+msgid "Turn contact sync on first."
+msgstr ""
+
+#: admin/class-my-sms-wc-sync-page.php:120
+msgid "The initial sync was queued. Customers who agreed to marketing messages are sent in the background."
+msgstr ""
+
+#: admin/class-my-sms-wc-sync-page.php:125
+msgid "Failed entries were queued again."
+msgstr ""
+
+#: admin/class-my-sms-wc-sync-page.php:129
+msgid "Segment sync started."
+msgstr ""
+
+#: admin/class-my-sms-wc-sync-page.php:129
+msgid "A segment sync is already running, or no API token is set."
+msgstr ""
+
+#: admin/class-my-sms-wc-sync-page.php:131
+msgid "Unknown action."
+msgstr ""
+
+#: admin/class-my-sms-wc-sync-page.php:148
+msgid "Segment saved. It is sent to my-sms.gr on the next sync."
+msgstr ""
+
+#: admin/class-my-sms-wc-sync-page.php:161
+msgid "Segment deleted."
+msgstr ""
+
+#. translators: %d: number of days.
+#: admin/class-my-sms-wc-sync-page.php:193
+#, php-format
+msgid "No order for %d day"
+msgid_plural "No order for %d days"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of hours.
+#: admin/class-my-sms-wc-sync-page.php:196
+#, php-format
+msgid "Cart left %d hour ago or more"
+msgid_plural "Cart left %d hours ago or more"
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin/class-my-sms-wc-sync-page.php:217
+msgid "my-sms.gr rejected the API token. Queued entries wait until a valid token is saved on the Connection tab."
+msgstr ""
+
+#: admin/class-my-sms-wc-sync-page.php:220
+msgid "Contact sync"
+msgstr ""
+
+#: admin/class-my-sms-wc-sync-page.php:221
+msgid "Customers who tick the marketing consent box are sent to my-sms.gr as contacts, together with their consent. Withdrawals (My Account, a changed phone number, a deleted account) are sent too. Nothing else is sent while this is off, except withdrawals of consent for numbers that were already synced."
+msgstr ""
+
+#: admin/class-my-sms-wc-sync-page.php:227
+msgid "Sync contacts and consent"
+msgstr ""
+
+#: admin/class-my-sms-wc-sync-page.php:231
+msgid "Segment sync frequency"
+msgstr ""
+
+#: admin/class-my-sms-wc-sync-page.php:234
+msgid "Every hour"
+msgstr ""
+
+#: admin/class-my-sms-wc-sync-page.php:235
+msgid "Twice a day"
+msgstr ""
+
+#: admin/class-my-sms-wc-sync-page.php:236
+msgid "Once a day"
+msgstr ""
+
+#: admin/class-my-sms-wc-sync-page.php:241
+msgid "Abandoned cart segment"
+msgstr ""
+
+#: admin/class-my-sms-wc-sync-page.php:245
+msgid "A cart counts as abandoned after"
+msgstr ""
+
+#: admin/class-my-sms-wc-sync-page.php:247
+msgid "hours, and for up to 7 days."
+msgstr ""
+
+#: admin/class-my-sms-wc-sync-page.php:249
+msgid "Only customers who agreed to marketing messages are included. Carts of logged-in customers need the WooCommerce persistent cart; unfinished orders (pending, failed, checkout draft) are always used, and WooCommerce removes draft orders after about a day. No message is sent automatically: the segment is for campaigns made in my-sms.gr."
+msgstr ""
+
+#: admin/class-my-sms-wc-sync-page.php:253
+msgid "Save changes"
+msgstr ""
+
+#: admin/class-my-sms-wc-sync-page.php:256
+msgid "Queue"
+msgstr ""
+
+#. translators: %s: error text.
+#: admin/class-my-sms-wc-sync-page.php:263
+#, php-format
+msgid "Last error: %s"
+msgstr ""
+
+#: admin/class-my-sms-wc-sync-page.php:265
+msgid "Initial sync of existing customers"
+msgstr ""
+
+#: admin/class-my-sms-wc-sync-page.php:266
+msgid "Retry failed entries"
+msgstr ""
+
+#: admin/class-my-sms-wc-sync-page.php:268
+msgid "Segments"
+msgstr ""
+
+#: admin/class-my-sms-wc-sync-page.php:269
+msgid "Segments are groups of customers (with marketing consent) that you can pick in my-sms.gr when you send a campaign."
+msgstr ""
+
+#: admin/class-my-sms-wc-sync-page.php:273
+#: admin/class-my-sms-wc-sync-page.php:380
+msgid "Rule"
+msgstr ""
+
+#: admin/class-my-sms-wc-sync-page.php:274
+msgid "Members"
+msgstr ""
+
+#: admin/class-my-sms-wc-sync-page.php:275
+msgid "Last result"
+msgstr ""
+
+#: admin/class-my-sms-wc-sync-page.php:285
+msgid "No segments yet."
+msgstr ""
+
+#: admin/class-my-sms-wc-sync-page.php:305
+msgid "Sync now"
+msgstr ""
+
+#: admin/class-my-sms-wc-sync-page.php:307
+msgid "Sync in progress…"
+msgstr ""
+
+#: admin/class-my-sms-wc-sync-page.php:322
+msgid "Not synced yet"
+msgstr ""
+
+#. translators: %s: error text.
+#: admin/class-my-sms-wc-sync-page.php:325
+#, php-format
+msgid "Failed: %s"
+msgstr ""
+
+#. translators: 1: added, 2: removed, 3: time.
+#: admin/class-my-sms-wc-sync-page.php:334
+#, php-format
+msgid "Added %1$d, removed %2$d (%3$s)"
+msgstr ""
+
+#: admin/class-my-sms-wc-sync-page.php:370
+msgid "Add a segment"
+msgstr ""
+
+#: admin/class-my-sms-wc-sync-page.php:390
+msgid "Products"
+msgstr ""
+
+#: admin/class-my-sms-wc-sync-page.php:391
+msgid "Search for a product…"
+msgstr ""
+
+#: admin/class-my-sms-wc-sync-page.php:394
+msgid "Categories"
+msgstr ""
+
+#: admin/class-my-sms-wc-sync-page.php:396
+msgid "Choose categories…"
+msgstr ""
+
+#: admin/class-my-sms-wc-sync-page.php:404
+msgid "Days without an order"
+msgstr ""
+
+#: admin/class-my-sms-wc-sync-page.php:408
+msgid "Add segment"
+msgstr ""
+
+#: includes/class-my-sms-wc-account-consent.php:39
+msgid "Mobile phone (optional)"
+msgstr ""
+
+#: includes/class-my-sms-wc-account-consent.php:66
+msgid "Enter a valid Greek mobile number (69XXXXXXXX) to receive promotional messages."
+msgstr ""
+
+#: includes/class-my-sms-wc-admin-notifications.php:26
+msgid "New order"
+msgstr ""
+
+#: includes/class-my-sms-wc-admin-notifications.php:27
+msgid "Cancelled order"
+msgstr ""
+
+#: includes/class-my-sms-wc-admin-notifications.php:28
+msgid "Low stock"
+msgstr ""
+
+#: includes/class-my-sms-wc-admin-notifications.php:29
+msgid "Out of stock"
+msgstr ""
+
+#. translators: 1: event name, 2: phone number, 3: outcome message.
+#: includes/class-my-sms-wc-admin-notifications.php:234
+#, php-format
+msgid "my-sms: admin notification \"%1$s\" to %2$s: %3$s"
+msgstr ""
+
+#: includes/class-my-sms-wc-admin-notifications.php:237
+msgid "sent"
+msgstr ""
+
+#: includes/class-my-sms-wc-api-client.php:162
+msgid "No API token is configured."
+msgstr ""
+
+#: includes/class-my-sms-wc-api-client.php:295
+msgid "The number is on the blacklist (unsubscribed); not sent and not charged."
+msgstr ""
+
+#: includes/class-my-sms-wc-api-client.php:305
+msgid "Invalid API token."
+msgstr ""
+
+#: includes/class-my-sms-wc-api-client.php:307
+msgid "Insufficient balance."
+msgstr ""
+
+#: includes/class-my-sms-wc-api-client.php:321
+msgid "API rate limit reached."
+msgstr ""
+
+#: includes/class-my-sms-wc-api-client.php:333
+msgid "The API is temporarily unavailable."
+msgstr ""
+
+#: includes/class-my-sms-wc-api-client.php:336
+msgid "Unexpected API response."
+msgstr ""
+
+#: includes/class-my-sms-wc-api-client.php:352
+msgid "The API rejected the request."
+msgstr ""
+
+#: includes/class-my-sms-wc-campaigns.php:62
+msgid "Draft"
+msgstr ""
+
+#: includes/class-my-sms-wc-campaigns.php:63
+msgid "Building audience"
+msgstr ""
+
+#: includes/class-my-sms-wc-campaigns.php:64
+msgid "Sending"
+msgstr ""
+
+#: includes/class-my-sms-wc-campaigns.php:65
+msgid "Paused"
+msgstr ""
+
+#: includes/class-my-sms-wc-campaigns.php:66
+msgid "Paused: insufficient balance"
+msgstr ""
+
+#: includes/class-my-sms-wc-campaigns.php:67
+msgid "Paused: error"
+msgstr ""
+
+#: includes/class-my-sms-wc-campaigns.php:68
+msgid "Completed"
+msgstr ""
+
+#: includes/class-my-sms-wc-campaigns.php:69
+msgid "Cancelled"
+msgstr ""
+
+#: includes/class-my-sms-wc-campaigns.php:292
+msgid "Only draft campaigns can be started."
+msgstr ""
+
+#: includes/class-my-sms-wc-campaigns.php:296
+msgid "Add your API token first."
+msgstr ""
+
+#: includes/class-my-sms-wc-campaigns.php:299
+msgid "Your my-sms.gr account does not support marketing messages yet, so campaigns are disabled."
+msgstr ""
+
+#: includes/class-my-sms-wc-campaigns.php:302
+msgid "The message is empty or too long."
+msgstr ""
+
+#: includes/class-my-sms-wc-campaigns.php:510
+msgid "A campaign was paused because your my-sms.gr account no longer supports marketing messages."
+msgstr ""
+
+#: includes/class-my-sms-wc-campaigns.php:515
+msgid "Marketing messages are not supported by the API."
+msgstr ""
+
+#: includes/class-my-sms-wc-consent.php:66
+msgid "I agree to receive promotional SMS and Viber messages. I can unsubscribe at any time."
+msgstr ""
+
+#: includes/class-my-sms-wc-consent.php:278
+msgid "not synced"
+msgstr ""
+
+#: includes/class-my-sms-wc-consent.php:314
+msgid "Add a Greek mobile number (69XXXXXXXX) to your billing address to manage promotional messages."
+msgstr ""
+
+#: includes/class-my-sms-wc-consent.php:341
+msgid "Your promotional message preference was not saved: add a valid Greek mobile number (69XXXXXXXX) to your billing address first."
+msgstr ""
+
+#: includes/class-my-sms-wc-consent.php:393
+msgid "When a message is sent, the customer's mobile number and the message text are transmitted to my-sms.gr, which delivers the SMS or Viber message. If a customer ticks the marketing opt-in box, we store their phone number, email, name, the time and the source of the consent so we can send them promotional messages until they withdraw it. Every promotional message contains an unsubscribe link."
+msgstr ""
+
+#: includes/class-my-sms-wc-consent.php:393
+msgid "If contact syncing is enabled, the mobile number, the name, the consent record and the segments the customer belongs to (for example customers who bought a product or left a cart) are sent to my-sms.gr, and the queued calls are kept in a local table: finished entries for 30 days and failed ones for 90 days. When data is erased or an account is deleted, the consent is withdrawn at my-sms.gr and only the bare mobile number stays in the local queue until it is pruned."
+msgstr ""
+
+#: includes/class-my-sms-wc-consent.php:393
+msgid "When a customer's personal data is erased, all consent data is deleted. Only a one-way keyed hash of the mobile number is kept, to make sure the number is not added to marketing campaigns again. It cannot be reversed and is not included in data exports."
+msgstr ""
+
+#: includes/class-my-sms-wc-consent.php:406
+#: includes/class-my-sms-wc-consent.php:420
+#: includes/class-my-sms-wc-consent.php:450
+msgid "Marketing consent (my-sms)"
+msgstr ""
+
+#: includes/class-my-sms-wc-consent.php:462
+msgid "Date (UTC)"
+msgstr ""
+
+#: includes/class-my-sms-wc-consent.php:466
+msgid "Source"
+msgstr ""
+
+#: includes/class-my-sms-wc-consent.php:529
+msgid "Only a one-way hash of the mobile number was kept, so the number is never added to marketing campaigns again. It cannot be turned back into the number."
+msgstr ""
+
+#: includes/class-my-sms-wc-customer-messages.php:33
+msgid "Note to customer"
+msgstr ""
+
+#: includes/class-my-sms-wc-customer-messages.php:34
+msgid "Sent when you add an order note with \"Note to customer\". Notes that are private are never sent."
+msgstr ""
+
+#: includes/class-my-sms-wc-customer-messages.php:37
+msgid "Welcome message"
+msgstr ""
+
+#: includes/class-my-sms-wc-customer-messages.php:38
+msgid "Sent once to a new customer account when it has a Greek mobile number in the billing phone (for example an account created at checkout)."
+msgstr ""
+
+#: includes/class-my-sms-wc-customer-messages.php:130
+#: includes/class-my-sms-wc-notices.php:191
+#: includes/class-my-sms-wc-notices.php:201
+#: includes/class-my-sms-wc-order-notifications.php:215
+msgid "my-sms:"
+msgstr ""
+
+#: includes/class-my-sms-wc-customer-messages.php:179
+msgid "a note to the customer"
+msgstr ""
+
+#: includes/class-my-sms-wc-customer-messages.php:251
+msgid "No valid Greek mobile number (69XXXXXXXX) on this account."
+msgstr ""
+
+#. translators: %s: current balance.
+#: includes/class-my-sms-wc-notices.php:143
+#, php-format
+msgid "Your my-sms.gr balance is low (%s). Top up to keep order notifications flowing."
+msgstr ""
+
+#: includes/class-my-sms-wc-notices.php:194
+msgid "Dismiss"
+msgstr ""
+
+#. translators: %d: number of notices that are not shown.
+#: includes/class-my-sms-wc-notices.php:205
+#, php-format
+msgid "%d more notice. Dismiss the ones above to see it."
+msgid_plural "%d more notices. Dismiss the ones above to see them."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: order status name.
+#: includes/class-my-sms-wc-order-notifications.php:178
+#, php-format
+msgid "status \"%s\""
+msgstr ""
+
+#: includes/class-my-sms-wc-order-notifications.php:209
+msgid "No valid Greek mobile number (69XXXXXXXX) on this order."
+msgstr ""
+
+#. translators: 1: channel name, 2: label, 3: phone number, 4: message id.
+#: includes/class-my-sms-wc-order-notifications.php:220
+#, php-format
+msgid "%1$s sent for %2$s to %3$s (message ID: %4$s)."
+msgstr ""
+
+#. translators: 1: label, 2: reason.
+#: includes/class-my-sms-wc-order-notifications.php:232
+#, php-format
+msgid "Message for %1$s was not sent: %2$s"
+msgstr ""
+
+#. translators: %s: label.
+#: includes/class-my-sms-wc-order-notifications.php:239
+#, php-format
+msgid "Message for %s was not sent again: the same text went to this number within the last hour."
+msgstr ""
+
+#. translators: 1: label, 2: error message, 3: seconds until retry.
+#: includes/class-my-sms-wc-order-notifications.php:249
+#, php-format
+msgid "Message for %1$s failed (%2$s). Retrying in about %3$d seconds."
+msgstr ""
+
+#. translators: 1: label, 2: error message.
+#: includes/class-my-sms-wc-order-notifications.php:257
+#, php-format
+msgid "Message for %1$s failed: %2$s"
+msgstr ""
+
+#: includes/class-my-sms-wc-order-notifications.php:281
+msgid "A message was not sent because your balance is insufficient."
+msgstr ""
+
+#: includes/class-my-sms-wc-order-notifications.php:284
+msgid "The API token was rejected. Check the connection settings."
+msgstr ""
+
+#: includes/class-my-sms-wc-order-notifications.php:287
+msgid "The selected sender name is not valid any more. Choose another one in the connection settings."
+msgstr ""
+
+#: includes/class-my-sms-wc-order-notifications.php:300
+msgid "Viber message"
+msgstr ""
+
+#: includes/class-my-sms-wc-order-notifications.php:302
+msgid "Viber message with SMS fallback"
+msgstr ""
+
+#: includes/class-my-sms-wc-plugin.php:266
+msgid "my-sms.gr – SMS & Viber Notifications for WooCommerce requires WooCommerce to be installed and active."
+msgstr ""
+
+#: includes/class-my-sms-wc-public-api.php:67
+msgid "The message request was rejected by a filter."
+msgstr ""
+
+#: includes/class-my-sms-wc-segments.php:39
+msgid "Bought a product"
+msgstr ""
+
+#: includes/class-my-sms-wc-segments.php:40
+msgid "Bought from a category"
+msgstr ""
+
+#: includes/class-my-sms-wc-segments.php:41
+msgid "Has not ordered for X days"
+msgstr ""
+
+#: includes/class-my-sms-wc-segments.php:65
+msgid "Abandoned cart"
+msgstr ""
+
+#: includes/class-my-sms-wc-segments.php:108
+msgid "Give the segment a name of up to 100 characters."
+msgstr ""
+
+#: includes/class-my-sms-wc-segments.php:117
+msgid "Choose a segment type."
+msgstr ""
+
+#: includes/class-my-sms-wc-segments.php:123
+msgid "You can have at most 50 segments."
+msgstr ""
+
+#: includes/class-my-sms-wc-segments.php:133
+msgid "Choose at least one product."
+msgstr ""
+
+#: includes/class-my-sms-wc-segments.php:152
+msgid "Choose at least one category."
+msgstr ""
+
+#: includes/class-my-sms-wc-segments.php:171
+msgid "Enter a number of days between 1 and 3650."
+msgstr ""
+
+#: includes/class-my-sms-wc-sender.php:121
+msgid "No valid Greek mobile number (69XXXXXXXX) is available."
+msgstr ""
+
+#: includes/class-my-sms-wc-sender.php:124
+msgid "The message is empty."
+msgstr ""
+
+#: includes/class-my-sms-wc-sender.php:129
+msgid "The message is longer than the 1000 character limit."
+msgstr ""
+
+#: includes/class-my-sms-wc-sender.php:142
+msgid "Probably already sent by an earlier attempt that timed out."
+msgstr ""
+
+#. translators: %s: comma separated list of rejected numbers.
+#: includes/class-my-sms-wc-settings.php:337
+#, php-format
+msgid "These numbers are not valid Greek mobile numbers and were removed: %s"
+msgstr ""
+
+#: includes/class-my-sms-wc-sync.php:335
+msgid "Synced to my-sms.gr"
+msgstr ""
+
+#: includes/class-my-sms-wc-sync.php:339
+msgid "Queued sync entries"
+msgstr ""
+
+#: includes/class-my-sms-wc-sync.php:344
+msgid "Abandoned cart since (UTC)"
+msgstr ""
+
+#: includes/class-my-sms-wc-template.php:53
+msgid "Billing first name"
+msgstr ""
+
+#: includes/class-my-sms-wc-template.php:54
+msgid "Billing last name"
+msgstr ""
+
+#: includes/class-my-sms-wc-template.php:55
+#: includes/class-my-sms-wc-template.php:129
+msgid "Billing full name"
+msgstr ""
+
+#: includes/class-my-sms-wc-template.php:56
+#: includes/class-my-sms-wc-template.php:127
+msgid "Order number"
+msgstr ""
+
+#: includes/class-my-sms-wc-template.php:57
+msgid "Order ID"
+msgstr ""
+
+#: includes/class-my-sms-wc-template.php:58
+#: includes/class-my-sms-wc-template.php:128
+msgid "Order total"
+msgstr ""
+
+#: includes/class-my-sms-wc-template.php:60
+msgid "Order date"
+msgstr ""
+
+#: includes/class-my-sms-wc-template.php:61
+msgid "Ordered items"
+msgstr ""
+
+#: includes/class-my-sms-wc-template.php:62
+msgid "Payment method"
+msgstr ""
+
+#: includes/class-my-sms-wc-template.php:63
+msgid "Shipping method"
+msgstr ""
+
+#: includes/class-my-sms-wc-template.php:64
+msgid "Tracking number"
+msgstr ""
+
+#: includes/class-my-sms-wc-template.php:65
+msgid "Tracking link"
+msgstr ""
+
+#: includes/class-my-sms-wc-template.php:66
+#: includes/class-my-sms-wc-template.php:94
+#: includes/class-my-sms-wc-template.php:108
+#: includes/class-my-sms-wc-template.php:123
+#: includes/class-my-sms-wc-template.php:131
+msgid "Shop name"
+msgstr ""
+
+#: includes/class-my-sms-wc-template.php:67
+#: includes/class-my-sms-wc-template.php:95
+msgid "Shop URL"
+msgstr ""
+
+#: includes/class-my-sms-wc-template.php:68
+msgid "Billing phone"
+msgstr ""
+
+#: includes/class-my-sms-wc-template.php:69
+msgid "Order link"
+msgstr ""
+
+#: includes/class-my-sms-wc-template.php:80
+msgid "Note text"
+msgstr ""
+
+#: includes/class-my-sms-wc-template.php:92
+#: includes/class-my-sms-wc-template.php:106
+msgid "First name"
+msgstr ""
+
+#: includes/class-my-sms-wc-template.php:93
+#: includes/class-my-sms-wc-template.php:107
+msgid "Last name"
+msgstr ""
+
+#: includes/class-my-sms-wc-template.php:121
+msgid "Product name"
+msgstr ""
+
+#: includes/class-my-sms-wc-template.php:122
+msgid "Stock quantity"
+msgstr ""
+
+#: includes/class-my-sms-wc-template.php:253
+msgid "Hello {first_name}, we received your order #{order_number} ({order_total}) and it is being processed. {shop_name}"
+msgstr ""
+
+#: includes/class-my-sms-wc-template.php:255
+msgid "Hello {first_name}, your order #{order_number} has been completed and shipped. Thank you! {shop_name}"
+msgstr ""
+
+#: includes/class-my-sms-wc-template.php:257
+msgid "Hello {first_name}, your order #{order_number} is on hold until we confirm your payment. {shop_name}"
+msgstr ""
+
+#: includes/class-my-sms-wc-template.php:259
+msgid "Hello {first_name}, your order #{order_number} is waiting for payment. {shop_name}"
+msgstr ""
+
+#: includes/class-my-sms-wc-template.php:261
+msgid "Hello {first_name}, your order #{order_number} has been cancelled. {shop_name}"
+msgstr ""
+
+#: includes/class-my-sms-wc-template.php:263
+msgid "Hello {first_name}, your order #{order_number} has been refunded. {shop_name}"
+msgstr ""
+
+#: includes/class-my-sms-wc-template.php:265
+msgid "Hello {first_name}, the payment for your order #{order_number} failed. Please try again. {shop_name}"
+msgstr ""
+
+#: includes/class-my-sms-wc-template.php:267
+msgid "Hello {first_name}, the status of your order #{order_number} is now: {order_status}. {shop_name}"
+msgstr ""
+
+#: includes/class-my-sms-wc-template.php:279
+msgid "Hello {first_name}, welcome to {shop_name}! Your account has been created. {shop_url}"
+msgstr ""
+
+#: includes/class-my-sms-wc-template.php:281
+msgid "Hello {first_name}, new update on your order #{order_number}: {note} {shop_name}"
+msgstr ""
+
+#: includes/class-my-sms-wc-template.php:293
+msgid "Order #{order_number} ({order_total}) by {full_name} was cancelled. {shop_name}"
+msgstr ""
+
+#: includes/class-my-sms-wc-template.php:295
+msgid "Low stock: {product_name} has {stock_quantity} left. {shop_name}"
+msgstr ""
+
+#: includes/class-my-sms-wc-template.php:297
+msgid "Out of stock: {product_name}. {shop_name}"
+msgstr ""
+
+#: includes/class-my-sms-wc-template.php:299
+msgid "New order #{order_number} ({order_total}) by {full_name}. {shop_name}"
+msgstr ""
+
+#: includes/my-sms-wc-functions.php:24
+msgid "The my-sms.gr plugin is not loaded yet or WooCommerce is not active."
+msgstr ""

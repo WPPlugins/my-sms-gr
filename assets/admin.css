@@ -1,0 +1,23 @@
+.my-sms-wc-wrap .nav-tab-wrapper { margin-bottom: 16px; }
+.my-sms-wc-statuses .my-sms-wc-col-status { width: 22%; }
+.my-sms-wc-statuses .my-sms-wc-col-enabled { width: 80px; }
+.my-sms-wc-counter { display: block; margin-top: 4px; color: #50575e; font-size: 12px; }
+.my-sms-wc-counter.my-sms-wc-over { color: #b32d2e; font-weight: 600; }
+.my-sms-wc-chips { margin: 6px 0 12px; }
+.my-sms-wc-chip { margin: 0 4px 4px 0 !important; font-family: monospace; }
+.my-sms-wc-metabox .my-sms-wc-spinner { float: none; margin: 0 0 0 8px; }
+.my-sms-wc-result { margin: 0; }
+.my-sms-wc-result.my-sms-wc-error { color: #b32d2e; }
+.my-sms-wc-progress progress { width: 100%; max-width: 480px; height: 18px; }
+.my-sms-wc-stats { display: flex; flex-wrap: wrap; gap: 24px; margin: 12px 0; }
+.my-sms-wc-stats strong { display: block; font-size: 20px; }
+.my-sms-wc-filters .form-table th { width: 220px; }
+.my-sms-wc-translations { margin-top: 8px; }
+.my-sms-wc-translations summary { cursor: pointer; color: #2271b1; }
+.my-sms-wc-translation { margin-top: 8px; }
+.my-sms-wc-translation label { display: block; font-weight: 600; margin-bottom: 2px; }
+.my-sms-wc-status-label { margin-right: 12px; }
+.my-sms-wc-current { font-weight: 600; }
+.my-sms-wc-inline-form { display: inline-block; margin-right: 6px; }
+.my-sms-wc-segments .my-sms-wc-error { color: #b32d2e; }
+.my-sms-wc-segments td { vertical-align: top; }
