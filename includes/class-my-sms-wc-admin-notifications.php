@@ -210,8 +210,16 @@ class My_SMS_WC_Admin_Notifications {
 			return;
 		}
 		$text   = My_SMS_WC_Template::render( $settings['events'][ $event ]['message'], $vars );
+		$viber  = My_SMS_WC_Template::render( $settings['events'][ $event ]['viber_message'], $vars );
 		$sender = new My_SMS_WC_Sender();
-		$result = $sender->send( $phone, $text, array( 'attempt' => (int) $attempt ) );
+		$result = $sender->send(
+			$phone,
+			$text,
+			array(
+				'attempt'    => (int) $attempt,
+				'viber_text' => $viber,
+			)
+		);
 
 		if ( $result->is_sent() ) {
 			My_SMS_WC_Notices::clear_failures();

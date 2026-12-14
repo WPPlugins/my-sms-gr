@@ -28,6 +28,45 @@ class My_SMS_WC_Settings {
 	}
 
 	/**
+	 * Whether the configured channel sends a Viber text.
+	 *
+	 * @return bool
+	 */
+	public static function uses_viber() {
+		return 'sms' !== self::channel();
+	}
+
+	/**
+	 * Whether the configured channel sends an SMS text.
+	 *
+	 * @return bool
+	 */
+	public static function uses_sms() {
+		return 'viber' !== self::channel();
+	}
+
+	/**
+	 * The configured channel, sms when unset or unknown.
+	 *
+	 * @return string
+	 */
+	public static function channel() {
+		$channel = (string) self::get( 'channel', 'sms' );
+		return in_array( $channel, self::channels(), true ) ? $channel : 'sms';
+	}
+
+	/**
+	 * Whether a Viber text is over the 1000 character limit.
+	 *
+	 * @param string $text Viber text.
+	 * @return bool
+	 */
+	public static function viber_too_long( $text ) {
+		$length = function_exists( 'mb_strlen' ) ? mb_strlen( (string) $text ) : strlen( (string) $text );
+		return $length > My_SMS_WC_Counter::MAX_LENGTH;
+	}
+
+	/**
 	 * Default connection settings.
 	 *
 	 * @return array<string,mixed>
@@ -201,31 +240,93 @@ class My_SMS_WC_Settings {
 				$saved = is_array( $saved ) ? $saved : array();
 			}
 
-			$message         = isset( $row['message'] ) ? sanitize_textarea_field( $row['message'] ) : '';
+			$saved_row       = isset( $saved[ $slug ] ) && is_array( $saved[ $slug ] ) ? $saved[ $slug ] : array();
+			$default         = My_SMS_WC_Template::default_message( $slug );
 			$output[ $slug ] = array(
-				'enabled' => ! empty( $row['enabled'] ),
-				'message' => My_SMS_WC_Template::default_message( $slug ) === $message ? '' : $message,
+				'enabled'       => ! empty( $row['enabled'] ),
+				'message'       => self::message_value( $row, 'message', $saved_row, $default, self::OPTION_STATUSES ),
+				'viber_message' => self::message_value( $row, 'viber_message', $saved_row, $default, self::OPTION_STATUSES, true ),
 			);
 
-			$translations = self::sanitize_translations( $row, isset( $saved[ $slug ]['translations'] ) ? $saved[ $slug ]['translations'] : array() );
+			$translations = self::sanitize_translations( $row, isset( $saved_row['translations'] ) ? $saved_row['translations'] : array() );
 			if ( ! empty( $translations ) ) {
 				$output[ $slug ]['translations'] = $translations;
+			}
+			$viber_translations = self::sanitize_translations( $row, isset( $saved_row['viber_translations'] ) ? $saved_row['viber_translations'] : array(), 'viber_translations', self::OPTION_STATUSES );
+			if ( ! empty( $viber_translations ) ) {
+				$output[ $slug ]['viber_translations'] = $viber_translations;
 			}
 		}
 		return $output;
 	}
 
 	/**
+	 * Sanitised message text of one posted field.
+	 *
+	 * A field that was not posted (the configured channel hides it) keeps its
+	 * saved value. A Viber text over the limit is refused and the saved value
+	 * is kept. A text equal to the translated default is stored as ''.
+	 *
+	 * @param array<string,mixed> $row     Posted row.
+	 * @param string              $key     Field key.
+	 * @param array<string,mixed> $saved   Saved row.
+	 * @param string|null         $fallback Translated default text, null to store as posted.
+	 * @param string              $option  Option name, for error messages.
+	 * @param bool                $viber   Whether this is a Viber text with a length limit.
+	 * @return string
+	 */
+	private static function message_value( array $row, $key, array $saved, $fallback, $option, $viber = false ) {
+		$kept = isset( $saved[ $key ] ) && is_scalar( $saved[ $key ] ) ? (string) $saved[ $key ] : '';
+		if ( ! isset( $row[ $key ] ) || ! is_scalar( $row[ $key ] ) ) {
+			return $kept;
+		}
+		$text = sanitize_textarea_field( (string) $row[ $key ] );
+		if ( $viber && self::viber_too_long( $text ) ) {
+			self::viber_too_long_error( $option );
+			return $kept;
+		}
+		return null !== $fallback && $fallback === $text ? '' : $text;
+	}
+
+	/**
+	 * Report a Viber text that is over the limit.
+	 *
+	 * @param string $option   Option name.
+	 * @param string $language Language label of a Viber translation, empty for the main text.
+	 * @return void
+	 */
+	private static function viber_too_long_error( $option, $language = '' ) {
+		if ( '' === $language ) {
+			$message = sprintf(
+				/* translators: %d: character limit. */
+				__( 'A Viber text is longer than %d characters. It was not saved; the previous text was kept.', 'my-sms-gr' ),
+				My_SMS_WC_Counter::MAX_LENGTH
+			);
+		} else {
+			$message = sprintf(
+				/* translators: 1: language name or code, 2: character limit. */
+				__( 'The Viber text for %1$s is longer than %2$d characters. It was not saved; the previous text was kept.', 'my-sms-gr' ),
+				$language,
+				My_SMS_WC_Counter::MAX_LENGTH
+			);
+		}
+		add_settings_error( $option, 'my_sms_wc_viber_too_long', $message );
+	}
+
+	/**
 	 * Merge posted translations over the saved ones.
 	 *
-	 * @param array<string,mixed> $row   Posted row, may hold a translations array.
-	 * @param mixed               $saved Saved translations.
+	 * @param array<string,mixed> $row    Posted row, may hold a translations array.
+	 * @param mixed               $saved  Saved translations.
+	 * @param string              $key    Row key: translations or viber_translations.
+	 * @param string              $option Option name, set for Viber translations to enforce the length limit.
 	 * @return array<string,string>
 	 */
-	private static function sanitize_translations( array $row, $saved ) {
+	private static function sanitize_translations( array $row, $saved, $key = 'translations', $option = '' ) {
 		$translations = is_array( $saved ) ? $saved : array();
-		if ( isset( $row['translations'] ) && is_array( $row['translations'] ) ) {
-			foreach ( $row['translations'] as $code => $text ) {
+		if ( isset( $row[ $key ] ) && is_array( $row[ $key ] ) ) {
+			$labels = '' !== $option ? My_SMS_WC_I18n::languages() : array();
+			foreach ( $row[ $key ] as $code => $text ) {
 				$code = My_SMS_WC_I18n::sanitize_code( $code );
 				if ( '' === $code ) {
 					continue;
@@ -233,6 +334,8 @@ class My_SMS_WC_Settings {
 				$text = is_scalar( $text ) ? sanitize_textarea_field( (string) $text ) : '';
 				if ( '' === $text ) {
 					unset( $translations[ $code ] );
+				} elseif ( '' !== $option && self::viber_too_long( $text ) ) {
+					self::viber_too_long_error( $option, isset( $labels[ $code ] ) ? $labels[ $code ] : $code );
 				} else {
 					$translations[ $code ] = $text;
 				}
@@ -257,14 +360,20 @@ class My_SMS_WC_Settings {
 		foreach ( My_SMS_WC_Customer_Messages::events() as $event => $meta ) {
 			$row = isset( $input[ $event ] ) && is_array( $input[ $event ] ) ? $input[ $event ] : array();
 
-			$message          = isset( $row['message'] ) ? sanitize_textarea_field( $row['message'] ) : '';
+			$saved_row        = isset( $saved[ $event ] ) && is_array( $saved[ $event ] ) ? $saved[ $event ] : array();
+			$default          = My_SMS_WC_Template::default_customer_event_message( $event );
 			$output[ $event ] = array(
-				'enabled' => ! empty( $row['enabled'] ),
-				'message' => My_SMS_WC_Template::default_customer_event_message( $event ) === $message ? '' : $message,
+				'enabled'       => ! empty( $row['enabled'] ),
+				'message'       => self::message_value( $row, 'message', $saved_row, $default, self::OPTION_EVENTS ),
+				'viber_message' => self::message_value( $row, 'viber_message', $saved_row, $default, self::OPTION_EVENTS, true ),
 			);
-			$translations     = self::sanitize_translations( $row, isset( $saved[ $event ]['translations'] ) ? $saved[ $event ]['translations'] : array() );
+			$translations     = self::sanitize_translations( $row, isset( $saved_row['translations'] ) ? $saved_row['translations'] : array() );
 			if ( ! empty( $translations ) ) {
 				$output[ $event ]['translations'] = $translations;
+			}
+			$viber_translations = self::sanitize_translations( $row, isset( $saved_row['viber_translations'] ) ? $saved_row['viber_translations'] : array(), 'viber_translations', self::OPTION_EVENTS );
+			if ( ! empty( $viber_translations ) ) {
+				$output[ $event ]['viber_translations'] = $viber_translations;
 			}
 		}
 		return $output;
@@ -279,8 +388,9 @@ class My_SMS_WC_Settings {
 		$events = array();
 		foreach ( My_SMS_WC_Admin_Notifications::events() as $event => $meta ) {
 			$events[ $event ] = array(
-				'enabled' => false,
-				'message' => My_SMS_WC_Template::default_admin_message( $event ),
+				'enabled'       => false,
+				'message'       => My_SMS_WC_Template::default_admin_message( $event ),
+				'viber_message' => My_SMS_WC_Template::default_admin_message( $event ),
 			);
 		}
 		return array(
@@ -340,13 +450,65 @@ class My_SMS_WC_Settings {
 			);
 		}
 
+		$current = self::admin_settings();
 		foreach ( My_SMS_WC_Admin_Notifications::events() as $event => $meta ) {
 			$row                        = isset( $input['events'][ $event ] ) && is_array( $input['events'][ $event ] ) ? $input['events'][ $event ] : array();
 			$output['events'][ $event ] = array(
-				'enabled' => ! empty( $row['enabled'] ),
-				'message' => isset( $row['message'] ) ? sanitize_textarea_field( $row['message'] ) : '',
+				'enabled'       => ! empty( $row['enabled'] ),
+				'message'       => self::message_value( $row, 'message', $current['events'][ $event ], null, self::OPTION_ADMIN ),
+				'viber_message' => self::message_value( $row, 'viber_message', $current['events'][ $event ], null, self::OPTION_ADMIN, true ),
 			);
 		}
 		return $output;
+	}
+
+	/**
+	 * Give every saved message a Viber text equal to its SMS text.
+	 *
+	 * Runs once on upgrade and is safe to repeat: a row that already has a
+	 * viber_message is left alone. A default stays '' (the Viber default is the
+	 * same text), a custom text and its translations are copied.
+	 *
+	 * @return bool
+	 */
+	public static function migrate_viber_texts() {
+		$ok = true;
+		foreach ( array( self::OPTION_STATUSES, self::OPTION_EVENTS ) as $option ) {
+			$saved = get_option( $option, array() );
+			if ( ! is_array( $saved ) ) {
+				continue;
+			}
+			$changed = false;
+			foreach ( $saved as $key => $row ) {
+				if ( ! is_array( $row ) || array_key_exists( 'viber_message', $row ) ) {
+					continue;
+				}
+				$row['viber_message'] = isset( $row['message'] ) && is_scalar( $row['message'] ) ? (string) $row['message'] : '';
+				if ( ! empty( $row['translations'] ) && is_array( $row['translations'] ) ) {
+					$row['viber_translations'] = $row['translations'];
+				}
+				$saved[ $key ] = $row;
+				$changed       = true;
+			}
+			if ( $changed && ! update_option( $option, $saved ) ) {
+				$ok = false;
+			}
+		}
+
+		$admin = get_option( self::OPTION_ADMIN, array() );
+		if ( is_array( $admin ) && isset( $admin['events'] ) && is_array( $admin['events'] ) ) {
+			$changed = false;
+			foreach ( $admin['events'] as $event => $row ) {
+				if ( ! is_array( $row ) || array_key_exists( 'viber_message', $row ) || ! isset( $row['message'] ) ) {
+					continue;
+				}
+				$admin['events'][ $event ]['viber_message'] = (string) $row['message'];
+				$changed                                    = true;
+			}
+			if ( $changed && ! update_option( self::OPTION_ADMIN, $admin ) ) {
+				$ok = false;
+			}
+		}
+		return $ok;
 	}
 }

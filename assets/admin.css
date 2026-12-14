@@ -21,3 +21,5 @@
 .my-sms-wc-inline-form { display: inline-block; margin-right: 6px; }
 .my-sms-wc-segments .my-sms-wc-error { color: #b32d2e; }
 .my-sms-wc-segments td { vertical-align: top; }
+.my-sms-wc-field { margin: 0 0 8px; }
+.my-sms-wc-field-label { display: block; font-weight: 600; margin-bottom: 2px; }

@@ -59,32 +59,51 @@ class My_SMS_WC_Order_Notifications {
 	 *
 	 * @param string $status   Status slug.
 	 * @param string $language Order language code, empty for the main message.
-	 * @return array{enabled:bool,message:string,translations:array<string,string>}
+	 * @return array{enabled:bool,message:string,viber_message:string,translations:array<string,string>,viber_translations:array<string,string>}
 	 */
 	public static function status_config( $status, $language = '' ) {
 		$saved  = get_option( My_SMS_WC_Settings::OPTION_STATUSES, array() );
 		$status = self::normalize_status( $status );
 		$row    = is_array( $saved ) && isset( $saved[ $status ] ) && is_array( $saved[ $status ] ) ? $saved[ $status ] : array();
 
+		$translations       = self::clean_translations( isset( $row['translations'] ) ? $row['translations'] : array() );
+		$viber_translations = self::clean_translations( isset( $row['viber_translations'] ) ? $row['viber_translations'] : array() );
+
+		$default       = My_SMS_WC_Template::default_message( $status );
+		$message       = isset( $row['message'] ) && is_scalar( $row['message'] ) && '' !== trim( (string) $row['message'] ) ? (string) $row['message'] : $default;
+		$viber_message = isset( $row['viber_message'] ) && is_scalar( $row['viber_message'] ) && '' !== trim( (string) $row['viber_message'] ) ? (string) $row['viber_message'] : $default;
+		if ( '' !== $language && isset( $translations[ $language ] ) ) {
+			$message = $translations[ $language ];
+		}
+		if ( '' !== $language && isset( $viber_translations[ $language ] ) ) {
+			$viber_message = $viber_translations[ $language ];
+		}
+
+		return array(
+			'enabled'            => ! empty( $row['enabled'] ),
+			'message'            => $message,
+			'viber_message'      => $viber_message,
+			'translations'       => $translations,
+			'viber_translations' => $viber_translations,
+		);
+	}
+
+	/**
+	 * Saved translations without empty or non-text entries.
+	 *
+	 * @param mixed $raw Saved translations.
+	 * @return array<string,string>
+	 */
+	public static function clean_translations( $raw ) {
 		$translations = array();
-		if ( isset( $row['translations'] ) && is_array( $row['translations'] ) ) {
-			foreach ( $row['translations'] as $code => $text ) {
+		if ( is_array( $raw ) ) {
+			foreach ( $raw as $code => $text ) {
 				if ( is_scalar( $text ) && '' !== trim( (string) $text ) ) {
 					$translations[ (string) $code ] = (string) $text;
 				}
 			}
 		}
-
-		$message = isset( $row['message'] ) && '' !== trim( $row['message'] ) ? (string) $row['message'] : My_SMS_WC_Template::default_message( $status );
-		if ( '' !== $language && isset( $translations[ $language ] ) ) {
-			$message = $translations[ $language ];
-		}
-
-		return array(
-			'enabled'      => ! empty( $row['enabled'] ),
-			'message'      => $message,
-			'translations' => $translations,
-		);
+		return $translations;
 	}
 
 	/**
@@ -173,6 +192,7 @@ class My_SMS_WC_Order_Notifications {
 
 		$vars  = My_SMS_WC_Template::order_vars( $order );
 		$text  = My_SMS_WC_Template::render( $config['message'], $vars );
+		$viber = My_SMS_WC_Template::render( $config['viber_message'], $vars );
 		$label = sprintf(
 			/* translators: %s: order status name. */
 			__( 'status "%s"', 'my-sms-gr' ),
@@ -184,7 +204,8 @@ class My_SMS_WC_Order_Notifications {
 			$text,
 			$label,
 			(int) $attempt,
-			array( self::HOOK, array( (int) $order->get_id(), (string) $status, (int) $attempt + 1 ) )
+			array( self::HOOK, array( (int) $order->get_id(), (string) $status, (int) $attempt + 1 ) ),
+			$viber
 		);
 		if ( $result->is_sent() || My_SMS_WC_Result::DUPLICATE === $result->outcome ) {
 			$done[] = (string) $status;
@@ -196,20 +217,25 @@ class My_SMS_WC_Order_Notifications {
 	/**
 	 * Send a message to an order's customer and record the outcome as an order note.
 	 *
-	 * @param WC_Order   $order   Order.
-	 * @param string     $text    Rendered message.
-	 * @param string     $label   Short description for the note.
-	 * @param int        $attempt Attempt number.
-	 * @param array|null $retry   Array of hook and next-attempt args, or null for no retries.
+	 * @param WC_Order    $order      Order.
+	 * @param string      $text       Rendered SMS message.
+	 * @param string      $label      Short description for the note.
+	 * @param int         $attempt    Attempt number.
+	 * @param array|null  $retry      Array of hook and next-attempt args, or null for no retries.
+	 * @param string|null $viber_text Rendered Viber message, null to send the same text.
 	 * @return My_SMS_WC_Result
 	 */
-	public static function deliver( $order, $text, $label, $attempt = 1, $retry = null ) {
+	public static function deliver( $order, $text, $label, $attempt = 1, $retry = null, $viber_text = null ) {
 		$phone = My_SMS_WC_Phone::from_order( $order );
 		if ( null === $phone ) {
 			$result = My_SMS_WC_Result::make( My_SMS_WC_Result::SKIPPED, 'invalid_phone', __( 'No valid Greek mobile number (69XXXXXXXX) on this order.', 'my-sms-gr' ) );
 		} else {
 			$sender = new My_SMS_WC_Sender();
-			$result = $sender->send( $phone, $text, array( 'attempt' => $attempt ) );
+			$args   = array( 'attempt' => $attempt );
+			if ( null !== $viber_text ) {
+				$args['viber_text'] = $viber_text;
+			}
+			$result = $sender->send( $phone, $text, $args );
 		}
 
 		$prefix = __( 'my-sms:', 'my-sms-gr' ) . ' ';

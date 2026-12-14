@@ -1,22 +1,22 @@
+#
 msgid ""
 msgstr ""
-"Project-Id-Version: my-sms.gr – SMS & Viber Notifications for WooCommerce 1.2.0\n"
+"Project-Id-Version: my-sms.gr – SMS & Viber Notifications for WooCommerce 1.3.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/my-sms-gr\n"
+"POT-Creation-Date: 2026-12-14T12:21:22+00:00\n"
+"PO-Revision-Date: 2026-12-06 12:30+0200\n"
 "Last-Translator: JK Software\n"
 "Language-Team: Greek\n"
+"Language: el\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-07T13:23:22+00:00\n"
-"PO-Revision-Date: 2026-12-06 12:30+0200\n"
-"Language: el\n"
-"X-Generator: WP-CLI 2.12.0\n"
-"X-Domain: my-sms-gr\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: my-sms-gr\n"
+"X-Generator: WP-CLI 2.12.0\n"
 
 #. Plugin Name of the plugin
-#: my-sms-gr.php
-#: admin/class-my-sms-wc-admin.php:136
+#: my-sms-gr.php admin/class-my-sms-wc-admin.php:137
 #: includes/class-my-sms-wc-consent.php:391
 msgid "my-sms.gr – SMS & Viber Notifications for WooCommerce"
 msgstr "my-sms.gr – SMS & Viber Notifications for WooCommerce"
@@ -41,110 +41,115 @@ msgstr "JK Software"
 msgid "https://jksoftware.gr/"
 msgstr "https://jksoftware.gr/"
 
-#: admin/class-my-sms-wc-admin.php:61
-#: admin/class-my-sms-wc-admin.php:62
+#: admin/class-my-sms-wc-admin.php:62 admin/class-my-sms-wc-admin.php:63
 msgid "my-sms"
 msgstr "my-sms"
 
-#: admin/class-my-sms-wc-admin.php:76
+#: admin/class-my-sms-wc-admin.php:77
 msgid "Settings"
 msgstr "Ρυθμίσεις"
 
-#: admin/class-my-sms-wc-admin.php:107
+#: admin/class-my-sms-wc-admin.php:108
 #: admin/class-my-sms-wc-settings-page.php:310
 msgid "Connection"
 msgstr "Σύνδεση"
 
-#: admin/class-my-sms-wc-admin.php:108
+#: admin/class-my-sms-wc-admin.php:109
 msgid "Customer notifications"
 msgstr "Ειδοποιήσεις πελατών"
 
-#: admin/class-my-sms-wc-admin.php:109
+#: admin/class-my-sms-wc-admin.php:110
 msgid "Admin notifications"
 msgstr "Ειδοποιήσεις διαχειριστή"
 
-#: admin/class-my-sms-wc-admin.php:110
+#: admin/class-my-sms-wc-admin.php:111 admin/class-my-sms-wc-bulk-page.php:330
 msgid "Campaigns"
 msgstr "Καμπάνιες"
 
-#: admin/class-my-sms-wc-admin.php:133
+#: admin/class-my-sms-wc-admin.php:112
+msgid "Contacts & Segments"
+msgstr "Επαφές και τμήματα"
+
+#: admin/class-my-sms-wc-admin.php:134
 msgid "You are not allowed to access this page."
 msgstr "Δεν έχετε δικαίωμα πρόσβασης σε αυτή τη σελίδα."
 
-#: admin/class-my-sms-wc-admin.php:196
+#: admin/class-my-sms-wc-admin.php:198
 msgid "characters"
 msgstr "χαρακτήρες"
 
-#: admin/class-my-sms-wc-admin.php:197
+#: admin/class-my-sms-wc-admin.php:199
 msgid "SMS parts"
 msgstr "τμήματα SMS"
 
-#: admin/class-my-sms-wc-admin.php:198
+#: admin/class-my-sms-wc-admin.php:200
 msgid "SMS part"
 msgstr "τμήμα SMS"
 
-#: admin/class-my-sms-wc-admin.php:199
+#: admin/class-my-sms-wc-admin.php:201
 msgid "Unicode"
 msgstr "Unicode"
 
-#: admin/class-my-sms-wc-admin.php:200
+#: admin/class-my-sms-wc-admin.php:202
 msgid "Too long"
 msgstr "Πολύ μεγάλο"
 
-#: admin/class-my-sms-wc-admin.php:201
+#: admin/class-my-sms-wc-admin.php:203
 msgid "Sending..."
 msgstr "Αποστολή..."
 
-#: admin/class-my-sms-wc-admin.php:202
+#: admin/class-my-sms-wc-admin.php:204
 msgid "Request failed. Please try again."
 msgstr "Το αίτημα απέτυχε. Δοκιμάστε ξανά."
 
-#: admin/class-my-sms-wc-admin.php:203
+#: admin/class-my-sms-wc-admin.php:205
 msgid "Counting..."
 msgstr "Μέτρηση..."
 
-#: admin/class-my-sms-wc-admin.php:204
+#: admin/class-my-sms-wc-admin.php:206
 msgid "Loading meta keys…"
 msgstr "Φόρτωση meta keys…"
 
-#: admin/class-my-sms-wc-admin.php:205
+#: admin/class-my-sms-wc-admin.php:207
 msgid "No meta keys found on recent orders."
 msgstr "Δεν βρέθηκαν meta keys στις πρόσφατες παραγγελίες."
 
-#: admin/class-my-sms-wc-admin.php:206
+#: admin/class-my-sms-wc-admin.php:208
 msgid "The meta keys could not be loaded."
 msgstr "Δεν ήταν δυνατή η φόρτωση των meta keys."
 
 #. translators: 1: meta key, 2: sample value, 3: number of orders.
-#: admin/class-my-sms-wc-admin.php:208
+#: admin/class-my-sms-wc-admin.php:210
 #, php-format
 msgid "%1$s — e.g. %2$s (%3$d orders)"
 msgstr "%1$s — π.χ. %2$s (%3$d παραγγελίες)"
 
 #. translators: 1: meta key, 2: number of orders.
-#: admin/class-my-sms-wc-admin.php:210
+#: admin/class-my-sms-wc-admin.php:212
 #, php-format
 msgid "%1$s (%2$d orders)"
 msgstr "%1$s (%2$d παραγγελίες)"
 
-#: admin/class-my-sms-wc-admin.php:211
+#: admin/class-my-sms-wc-admin.php:213
 #: admin/class-my-sms-wc-settings-page.php:262
 msgid "Choose from your recent orders…"
 msgstr "Επιλογή από τις πρόσφατες παραγγελίες σας…"
 
 #. translators: %s: example tracking link.
-#: admin/class-my-sms-wc-admin.php:213
+#: admin/class-my-sms-wc-admin.php:215
 #, php-format
 msgid "Example link: %s"
 msgstr "Παράδειγμα συνδέσμου: %s"
 
-#: admin/class-my-sms-wc-admin.php:214
+#: admin/class-my-sms-wc-admin.php:216
 msgid "The link of the detected courier plugin is used."
 msgstr "Χρησιμοποιείται ο σύνδεσμος του πρόσθετου courier που εντοπίστηκε."
 
+#: admin/class-my-sms-wc-bulk-page.php:61
+#: admin/class-my-sms-wc-bulk-page.php:263
 #: admin/class-my-sms-wc-campaigns-page.php:37
-#: admin/class-my-sms-wc-campaigns-page.php:197
-#: admin/class-my-sms-wc-campaigns-page.php:228
+#: admin/class-my-sms-wc-campaigns-page.php:211
+#: admin/class-my-sms-wc-campaigns-page.php:242
 #: admin/class-my-sms-wc-order-metabox.php:96
 #: admin/class-my-sms-wc-settings-page.php:37
 #: admin/class-my-sms-wc-settings-page.php:103
@@ -153,56 +158,284 @@ msgstr "Χρησιμοποιείται ο σύνδεσμος του πρόσθε
 msgid "You are not allowed to do this."
 msgstr "Δεν έχετε δικαίωμα για αυτή την ενέργεια."
 
-#: admin/class-my-sms-wc-campaigns-page.php:75
+#: admin/class-my-sms-wc-bulk-page.php:73
+#: admin/class-my-sms-wc-bulk-page.php:176
+#: admin/class-my-sms-wc-bulk-page.php:177
+#: admin/class-my-sms-wc-bulk-page.php:293
+msgid "Send my-sms.gr message"
+msgstr "Αποστολή μηνύματος my-sms.gr"
+
+#: admin/class-my-sms-wc-bulk-page.php:158
+msgid "Select at least one order."
+msgstr "Επιλέξτε τουλάχιστον μία παραγγελία."
+
+#. translators: %d: maximum number of orders.
+#: admin/class-my-sms-wc-bulk-page.php:161
+#: includes/class-my-sms-wc-bulk.php:279
+#, php-format
+msgid "You can message at most %d orders at a time."
+msgstr "Μπορείτε να στείλετε μήνυμα το πολύ σε %d παραγγελίες κάθε φορά."
+
+#: admin/class-my-sms-wc-bulk-page.php:267
+msgid "Run not found."
+msgstr "Η αποστολή δεν βρέθηκε."
+
+#: admin/class-my-sms-wc-bulk-page.php:307
+msgid "This link has expired. Open the run again from the orders list."
+msgstr "Ο σύνδεσμος έχει λήξει. Ανοίξτε ξανά την αποστολή από τη λίστα παραγγελιών."
+
+#. translators: %s: link to the Campaigns tab.
+#: admin/class-my-sms-wc-bulk-page.php:329
+#, php-format
+msgid "These are transactional messages about orders (for example delays or pickup information). They are sent without a consent check and without an unsubscribe link, so do not use them for promotions. For promotional messages use %s."
+msgstr "Πρόκειται για μηνύματα σχετικά με παραγγελίες (π.χ. καθυστερήσεις ή πληροφορίες παραλαβής). Στέλνονται χωρίς έλεγχο συναίνεσης και χωρίς σύνδεσμο διαγραφής, οπότε μην τα χρησιμοποιείτε για προωθητικές ενέργειες. Για προωθητικά μηνύματα χρησιμοποιήστε τις %s."
+
+#: admin/class-my-sms-wc-bulk-page.php:352
+msgid "Select orders in the orders list and choose the bulk action \"Send my-sms.gr message\". The selection may have expired (it is kept for one hour)."
+msgstr "Επιλέξτε παραγγελίες στη λίστα παραγγελιών και διαλέξτε τη μαζική ενέργεια «Αποστολή μηνύματος my-sms.gr». Η επιλογή μπορεί να έχει λήξει (διατηρείται για μία ώρα)."
+
+#. translators: %d: number of orders.
+#: admin/class-my-sms-wc-bulk-page.php:372
+#, php-format
+msgid "%d order selected."
+msgid_plural "%d orders selected."
+msgstr[0] "Επιλέχθηκε %d παραγγελία."
+msgstr[1] "Επιλέχθηκαν %d παραγγελίες."
+
+#. translators: %d: maximum number of orders.
+#: admin/class-my-sms-wc-bulk-page.php:381
+#, php-format
+msgid "At most %d orders can be messaged per run."
+msgstr "Σε κάθε αποστολή επιτρέπονται το πολύ %d παραγγελίες."
+
+#: admin/class-my-sms-wc-bulk-page.php:403
+msgid "The variables are replaced separately for every order."
+msgstr "Οι μεταβλητές αντικαθίστανται ξεχωριστά για κάθε παραγγελία."
+
+#: admin/class-my-sms-wc-bulk-page.php:404
+#: admin/class-my-sms-wc-bulk-page.php:426
+msgid "Preview"
+msgstr "Προεπισκόπηση"
+
+#. translators: %d: number of recipients.
+#: admin/class-my-sms-wc-bulk-page.php:428
+#, php-format
+msgid "%d recipient"
+msgid_plural "%d recipients"
+msgstr[0] "%d παραλήπτης"
+msgstr[1] "%d παραλήπτες"
+
+#. translators: %d: number of recipients.
+#: admin/class-my-sms-wc-bulk-page.php:429
+msgid "(one message per mobile number: orders sharing a number are counted once)."
+msgstr "(ένα μήνυμα ανά κινητό: παραγγελίες με το ίδιο νούμερο μετράνε μία φορά)."
+
+#. translators: %d: order id.
+#: admin/class-my-sms-wc-bulk-page.php:438
+#, php-format
+msgid "Example (order #%d)"
+msgstr "Παράδειγμα (παραγγελία #%d)"
+
+#: admin/class-my-sms-wc-bulk-page.php:445
+#: admin/class-my-sms-wc-campaigns-page.php:415
+#: admin/class-my-sms-wc-campaigns-page.php:508
+#: admin/class-my-sms-wc-settings-page.php:481
+msgid "Viber text"
+msgstr "Κείμενο Viber"
+
+#: admin/class-my-sms-wc-bulk-page.php:450
+#: admin/class-my-sms-wc-campaigns-page.php:424
+#: admin/class-my-sms-wc-campaigns-page.php:511
+#: admin/class-my-sms-wc-settings-page.php:484
+msgid "SMS text"
+msgstr "Κείμενο SMS"
+
+#. translators: %d: number of orders.
+#: admin/class-my-sms-wc-bulk-page.php:457
+#, php-format
+msgid "Skipped orders (%d)"
+msgstr "Παραλειπόμενες παραγγελίες (%d)"
+
+#. translators: %s: estimate of messages.
+#: admin/class-my-sms-wc-bulk-page.php:470
+#, php-format
+msgid "I confirm sending to more than 50 recipients. %s"
+msgstr "Επιβεβαιώνω την αποστολή σε περισσότερους από 50 παραλήπτες. %s"
+
+#: admin/class-my-sms-wc-bulk-page.php:474
+msgid "Send messages"
+msgstr "Αποστολή μηνυμάτων"
+
+#: admin/class-my-sms-wc-bulk-page.php:475
+msgid "Edit message"
+msgstr "Επεξεργασία μηνύματος"
+
+#: admin/class-my-sms-wc-bulk-page.php:478
+msgid "There is nobody to send to."
+msgstr "Δεν υπάρχει κανείς για αποστολή."
+
+#. translators: %d: number of Viber messages.
+#: admin/class-my-sms-wc-bulk-page.php:494
+#, php-format
+msgid "%d Viber message"
+msgid_plural "%d Viber messages"
+msgstr[0] "%d μήνυμα Viber"
+msgstr[1] "%d μηνύματα Viber"
+
+#. translators: %d: number of SMS parts.
+#: admin/class-my-sms-wc-bulk-page.php:501
+#, php-format
+msgid "%d SMS part"
+msgid_plural "%d SMS parts"
+msgstr[0] "%d τμήμα SMS"
+msgstr[1] "%d τμήματα SMS"
+
+#. translators: %s: estimated messages.
+#: admin/class-my-sms-wc-bulk-page.php:507
+#, php-format
+msgid "Estimated messages: %s."
+msgstr "Εκτιμώμενα μηνύματα: %s."
+
+#: admin/class-my-sms-wc-bulk-page.php:533
+#: admin/class-my-sms-wc-campaigns-page.php:501
+msgid "Status:"
+msgstr "Κατάσταση:"
+
+#: admin/class-my-sms-wc-bulk-page.php:542
+msgid "Orders"
+msgstr "Παραγγελίες"
+
+#: admin/class-my-sms-wc-bulk-page.php:543
+#: admin/class-my-sms-wc-bulk-page.php:587
+#: admin/class-my-sms-wc-campaigns-page.php:349
+#: admin/class-my-sms-wc-campaigns-page.php:536
+#: admin/class-my-sms-wc-campaigns-page.php:596
+#: admin/class-my-sms-wc-sync-page.php:259
+msgid "Sent"
+msgstr "Εστάλησαν"
+
+#: admin/class-my-sms-wc-bulk-page.php:544
+#: admin/class-my-sms-wc-bulk-page.php:588
+#: admin/class-my-sms-wc-campaigns-page.php:350
+#: admin/class-my-sms-wc-campaigns-page.php:537
+#: admin/class-my-sms-wc-campaigns-page.php:597
+#: admin/class-my-sms-wc-sync-page.php:339
+msgid "Skipped"
+msgstr "Παραλείφθηκαν"
+
+#: admin/class-my-sms-wc-bulk-page.php:545
+#: admin/class-my-sms-wc-bulk-page.php:589
+#: admin/class-my-sms-wc-campaigns-page.php:351
+#: admin/class-my-sms-wc-campaigns-page.php:538
+#: admin/class-my-sms-wc-campaigns-page.php:598
+#: admin/class-my-sms-wc-sync-page.php:260
+msgid "Failed"
+msgstr "Απέτυχαν"
+
+#: admin/class-my-sms-wc-bulk-page.php:546
+#: admin/class-my-sms-wc-bulk-page.php:586
+#: admin/class-my-sms-wc-campaigns-page.php:539
+#: admin/class-my-sms-wc-campaigns-page.php:599
+#: admin/class-my-sms-wc-sync-page.php:258
+msgid "Waiting"
+msgstr "Σε αναμονή"
+
+#: admin/class-my-sms-wc-bulk-page.php:554
+#: admin/class-my-sms-wc-campaigns-page.php:560
+msgid "Pause"
+msgstr "Παύση"
+
+#: admin/class-my-sms-wc-bulk-page.php:557
+#: admin/class-my-sms-wc-campaigns-page.php:563
+msgid "Resume"
+msgstr "Συνέχιση"
+
+#: admin/class-my-sms-wc-bulk-page.php:560
+#: admin/class-my-sms-wc-campaigns-page.php:566
+msgid "Cancel"
+msgstr "Ακύρωση"
+
+#: admin/class-my-sms-wc-bulk-page.php:593
+#: admin/class-my-sms-wc-campaigns-page.php:595
+msgid "All"
+msgstr "Όλα"
+
+#: admin/class-my-sms-wc-bulk-page.php:603
+msgid "Order"
+msgstr "Παραγγελία"
+
+#: admin/class-my-sms-wc-bulk-page.php:603
+msgid "Result"
+msgstr "Αποτέλεσμα"
+
+#: admin/class-my-sms-wc-bulk-page.php:603
+msgid "Reason"
+msgstr "Αιτία"
+
+#. translators: %d: number of further orders.
+#: admin/class-my-sms-wc-bulk-page.php:619
+#, php-format
+msgid "...and %d more."
+msgstr "…και άλλες %d."
+
+#: admin/class-my-sms-wc-campaigns-page.php:79
 msgid "Only draft campaigns can be edited."
 msgstr "Μόνο τα προσχέδια καμπανιών μπορούν να επεξεργαστούν."
 
-#: admin/class-my-sms-wc-campaigns-page.php:82
+#: admin/class-my-sms-wc-campaigns-page.php:86
 msgid "Give the campaign a name."
 msgstr "Δώστε ένα όνομα στην καμπάνια."
 
-#: admin/class-my-sms-wc-campaigns-page.php:84
+#: admin/class-my-sms-wc-campaigns-page.php:88
 msgid "Write the campaign message."
 msgstr "Γράψτε το μήνυμα της καμπάνιας."
 
-#: admin/class-my-sms-wc-campaigns-page.php:86
-msgid "The message is too long. The unsubscribe link takes about 30 characters of the 1000 character limit."
-msgstr "Το μήνυμα είναι πολύ μεγάλο. Ο σύνδεσμος διαγραφής καταλαμβάνει περίπου 30 χαρακτήρες από το όριο των 1000."
+#. translators: %d: maximum characters of a campaign text.
+#: admin/class-my-sms-wc-campaigns-page.php:92
+#, php-format
+msgid "The message is too long. A campaign text can have at most %d characters because the unsubscribe link takes about 30."
+msgstr "Το μήνυμα είναι πολύ μεγάλο. Το κείμενο μιας καμπάνιας μπορεί να έχει έως %d χαρακτήρες, επειδή ο σύνδεσμος διαγραφής καταλαμβάνει περίπου 30."
 
-#: admin/class-my-sms-wc-campaigns-page.php:88
+#. translators: %d: maximum characters of a campaign text.
+#: admin/class-my-sms-wc-campaigns-page.php:98
+#, php-format
+msgid "The Viber text is too long. A campaign text can have at most %d characters because the unsubscribe link takes about 30."
+msgstr "Το κείμενο Viber είναι πολύ μεγάλο. Το κείμενο μιας καμπάνιας μπορεί να έχει έως %d χαρακτήρες, επειδή ο σύνδεσμος διαγραφής καταλαμβάνει περίπου 30."
+
+#: admin/class-my-sms-wc-campaigns-page.php:102
 msgid "The message uses variables that are not available in campaigns. Use only {first_name}, {last_name} and {shop_name}."
 msgstr "Το μήνυμα περιέχει μεταβλητές που δεν είναι διαθέσιμες στις καμπάνιες. Χρησιμοποιήστε μόνο τις {first_name}, {last_name} και {shop_name}."
 
-#: admin/class-my-sms-wc-campaigns-page.php:108
+#: admin/class-my-sms-wc-campaigns-page.php:122
 msgid "Campaign saved. Review it and press Start when you are ready."
 msgstr "Η καμπάνια αποθηκεύτηκε. Ελέγξτε την και πατήστε Έναρξη όταν είστε έτοιμοι."
 
-#: admin/class-my-sms-wc-campaigns-page.php:143
+#: admin/class-my-sms-wc-campaigns-page.php:157
 msgid "Campaign started. Messages are sent in the background in small batches."
 msgstr "Η καμπάνια ξεκίνησε. Τα μηνύματα στέλνονται στο παρασκήνιο σε μικρές δέσμες."
 
-#: admin/class-my-sms-wc-campaigns-page.php:150
+#: admin/class-my-sms-wc-campaigns-page.php:164
 msgid "Campaign paused."
 msgstr "Η καμπάνια τέθηκε σε παύση."
 
-#: admin/class-my-sms-wc-campaigns-page.php:154
+#: admin/class-my-sms-wc-campaigns-page.php:168
 msgid "Campaign resumed."
 msgstr "Η καμπάνια συνεχίστηκε."
 
-#: admin/class-my-sms-wc-campaigns-page.php:158
+#: admin/class-my-sms-wc-campaigns-page.php:172
 msgid "Campaign cancelled."
 msgstr "Η καμπάνια ακυρώθηκε."
 
-#: admin/class-my-sms-wc-campaigns-page.php:164
+#: admin/class-my-sms-wc-campaigns-page.php:178
 msgid "Campaign deleted."
 msgstr "Η καμπάνια διαγράφηκε."
 
-#: admin/class-my-sms-wc-campaigns-page.php:166
+#: admin/class-my-sms-wc-campaigns-page.php:180
 msgid "Pause or cancel a running campaign before deleting it."
 msgstr "Θέστε σε παύση ή ακυρώστε μια ενεργή καμπάνια πριν τη διαγράψετε."
 
 #. translators: %d: number of matching subscribers.
-#: admin/class-my-sms-wc-campaigns-page.php:205
+#: admin/class-my-sms-wc-campaigns-page.php:219
 #, php-format
 msgid "%d subscriber matches. Some may have unsubscribed through the link and will be skipped for free."
 msgid_plural "%d subscribers match. Some may have unsubscribed through the link and will be skipped for free."
@@ -210,208 +443,161 @@ msgstr[0] "Ταιριάζει %d συνδρομητής. Κάποιοι μπορ
 msgstr[1] "Ταιριάζουν %d συνδρομητές. Κάποιοι μπορεί να έχουν διαγραφεί μέσω του συνδέσμου και θα παραλειφθούν χωρίς χρέωση."
 
 #. translators: 1: matching subscribers among the checked ones, 2: number of checked subscribers, 3: total subscribers.
-#: admin/class-my-sms-wc-campaigns-page.php:211
+#: admin/class-my-sms-wc-campaigns-page.php:225
 #, php-format
 msgid "%1$d of the first %2$d subscribers match (%3$d subscribers in total). The final audience is built when the campaign starts."
 msgstr "Ταιριάζουν %1$d από τους πρώτους %2$d συνδρομητές (%3$d συνδρομητές συνολικά). Το τελικό κοινό δημιουργείται όταν ξεκινήσει η καμπάνια."
 
-#: admin/class-my-sms-wc-campaigns-page.php:233
-#: admin/class-my-sms-wc-campaigns-page.php:278
+#: admin/class-my-sms-wc-campaigns-page.php:247
+#: admin/class-my-sms-wc-campaigns-page.php:292
 msgid "Campaign not found."
 msgstr "Η καμπάνια δεν βρέθηκε."
 
-#: admin/class-my-sms-wc-campaigns-page.php:300
+#: admin/class-my-sms-wc-campaigns-page.php:314
 msgid "Add your API token on the Connection tab to use campaigns."
 msgstr "Προσθέστε το API token σας στην καρτέλα Σύνδεση για να χρησιμοποιήσετε τις καμπάνιες."
 
-#: admin/class-my-sms-wc-campaigns-page.php:301
+#: admin/class-my-sms-wc-campaigns-page.php:315
 msgid "Campaigns are disabled: your my-sms.gr account does not support marketing messages with an unsubscribe link yet. Marketing messages are never sent without that link. Try again after the service is updated."
 msgstr "Οι καμπάνιες είναι απενεργοποιημένες: ο λογαριασμός σας στο my-sms.gr δεν υποστηρίζει ακόμη διαφημιστικά μηνύματα με σύνδεσμο διαγραφής. Τα διαφημιστικά μηνύματα δεν στέλνονται ποτέ χωρίς αυτόν τον σύνδεσμο. Δοκιμάστε ξανά μετά την ενημέρωση της υπηρεσίας."
 
-#: admin/class-my-sms-wc-campaigns-page.php:302
+#: admin/class-my-sms-wc-campaigns-page.php:316
 msgid "Campaigns are disabled: the API token was rejected."
 msgstr "Οι καμπάνιες είναι απενεργοποιημένες: το API token απορρίφθηκε."
 
-#: admin/class-my-sms-wc-campaigns-page.php:303
+#: admin/class-my-sms-wc-campaigns-page.php:317
 msgid "Campaigns are disabled: the my-sms.gr API could not be reached to check marketing support."
 msgstr "Οι καμπάνιες είναι απενεργοποιημένες: δεν ήταν δυνατή η επικοινωνία με το API του my-sms.gr για έλεγχο της υποστήριξης διαφημιστικών μηνυμάτων."
 
-#: admin/class-my-sms-wc-campaigns-page.php:309
+#: admin/class-my-sms-wc-campaigns-page.php:323
 msgid "Check again"
 msgstr "Έλεγχος ξανά"
 
-#: admin/class-my-sms-wc-campaigns-page.php:325
-#: admin/class-my-sms-wc-campaigns-page.php:384
+#: admin/class-my-sms-wc-campaigns-page.php:339
+#: admin/class-my-sms-wc-campaigns-page.php:399
 msgid "New campaign"
 msgstr "Νέα καμπάνια"
 
-#: admin/class-my-sms-wc-campaigns-page.php:328
+#: admin/class-my-sms-wc-campaigns-page.php:342
 msgid "Campaigns go only to customers who ticked the marketing opt-in box. Every message carries an unsubscribe link added by my-sms.gr."
 msgstr "Οι καμπάνιες αποστέλλονται μόνο σε πελάτες που τσέκαραν το πλαίσιο συγκατάθεσης για διαφημιστικά μηνύματα. Κάθε μήνυμα περιέχει σύνδεσμο διαγραφής που προσθέτει το my-sms.gr."
 
-#: admin/class-my-sms-wc-campaigns-page.php:332
-#: admin/class-my-sms-wc-campaigns-page.php:391
-#: admin/class-my-sms-wc-campaigns-page.php:578
+#: admin/class-my-sms-wc-campaigns-page.php:346
+#: admin/class-my-sms-wc-campaigns-page.php:406
+#: admin/class-my-sms-wc-campaigns-page.php:618
 #: admin/class-my-sms-wc-sync-page.php:272
 #: admin/class-my-sms-wc-sync-page.php:376
 msgid "Name"
 msgstr "Όνομα"
 
-#: admin/class-my-sms-wc-campaigns-page.php:333
-#: admin/class-my-sms-wc-campaigns-page.php:579
+#: admin/class-my-sms-wc-campaigns-page.php:347
+#: admin/class-my-sms-wc-campaigns-page.php:619
 #: includes/class-my-sms-wc-consent.php:458
 msgid "Status"
 msgstr "Κατάσταση"
 
-#: admin/class-my-sms-wc-campaigns-page.php:334
-#: admin/class-my-sms-wc-campaigns-page.php:495
-#: admin/class-my-sms-wc-campaigns-page.php:553
-#: admin/class-my-sms-wc-settings-page.php:499
+#: admin/class-my-sms-wc-campaigns-page.php:348
+#: admin/class-my-sms-wc-campaigns-page.php:535
+#: admin/class-my-sms-wc-campaigns-page.php:593
+#: admin/class-my-sms-wc-settings-page.php:584
 msgid "Recipients"
 msgstr "Παραλήπτες"
 
-#: admin/class-my-sms-wc-campaigns-page.php:335
-#: admin/class-my-sms-wc-campaigns-page.php:496
-#: admin/class-my-sms-wc-campaigns-page.php:556
-#: admin/class-my-sms-wc-sync-page.php:259
-msgid "Sent"
-msgstr "Εστάλησαν"
-
-#: admin/class-my-sms-wc-campaigns-page.php:336
-#: admin/class-my-sms-wc-campaigns-page.php:497
-#: admin/class-my-sms-wc-campaigns-page.php:557
-#: admin/class-my-sms-wc-sync-page.php:339
-msgid "Skipped"
-msgstr "Παραλείφθηκαν"
-
-#: admin/class-my-sms-wc-campaigns-page.php:337
-#: admin/class-my-sms-wc-campaigns-page.php:498
-#: admin/class-my-sms-wc-campaigns-page.php:558
-#: admin/class-my-sms-wc-sync-page.php:260
-msgid "Failed"
-msgstr "Απέτυχαν"
-
-#: admin/class-my-sms-wc-campaigns-page.php:338
+#: admin/class-my-sms-wc-campaigns-page.php:352
 msgid "Created"
 msgstr "Δημιουργήθηκε"
 
-#: admin/class-my-sms-wc-campaigns-page.php:343
+#: admin/class-my-sms-wc-campaigns-page.php:357
 msgid "No campaigns yet."
 msgstr "Δεν υπάρχουν ακόμη καμπάνιες."
 
-#: admin/class-my-sms-wc-campaigns-page.php:384
+#: admin/class-my-sms-wc-campaigns-page.php:399
 msgid "Edit campaign"
 msgstr "Επεξεργασία καμπάνιας"
 
-#: admin/class-my-sms-wc-campaigns-page.php:395
+#: admin/class-my-sms-wc-campaigns-page.php:410
 #: admin/class-my-sms-wc-order-metabox.php:73
 #: admin/class-my-sms-wc-settings-page.php:381
 msgid "Message"
 msgstr "Μήνυμα"
 
-#: admin/class-my-sms-wc-campaigns-page.php:400
+#: admin/class-my-sms-wc-campaigns-page.php:431
 msgid "The unsubscribe link is added automatically at the end and uses about 30 characters."
 msgstr "Ο σύνδεσμος διαγραφής προστίθεται αυτόματα στο τέλος και καταλαμβάνει περίπου 30 χαρακτήρες."
 
-#: admin/class-my-sms-wc-campaigns-page.php:404
+#: admin/class-my-sms-wc-campaigns-page.php:435
 msgid "Order date range"
 msgstr "Περίοδος παραγγελιών"
 
-#: admin/class-my-sms-wc-campaigns-page.php:406
+#: admin/class-my-sms-wc-campaigns-page.php:437
 msgid "From"
 msgstr "Από"
 
-#: admin/class-my-sms-wc-campaigns-page.php:409
+#: admin/class-my-sms-wc-campaigns-page.php:440
 msgid "To"
 msgstr "Έως"
 
-#: admin/class-my-sms-wc-campaigns-page.php:411
+#: admin/class-my-sms-wc-campaigns-page.php:442
 msgid "Only customers with an order in this period. Leave empty for no limit."
 msgstr "Μόνο πελάτες με παραγγελία σε αυτή την περίοδο. Αφήστε κενό για καμία οριοθέτηση."
 
-#: admin/class-my-sms-wc-campaigns-page.php:415
+#: admin/class-my-sms-wc-campaigns-page.php:446
 msgid "Minimum total spent"
 msgstr "Ελάχιστο συνολικό ποσό αγορών"
 
-#: admin/class-my-sms-wc-campaigns-page.php:419
+#: admin/class-my-sms-wc-campaigns-page.php:450
 msgid "Minimum number of orders"
 msgstr "Ελάχιστος αριθμός παραγγελιών"
 
-#: admin/class-my-sms-wc-campaigns-page.php:423
+#: admin/class-my-sms-wc-campaigns-page.php:454
 msgid "Counted order statuses"
 msgstr "Καταστάσεις παραγγελιών που μετρούν"
 
-#: admin/class-my-sms-wc-campaigns-page.php:428
+#: admin/class-my-sms-wc-campaigns-page.php:459
 msgid "Used together with the date range, minimum total and minimum orders above. Without those filters every subscriber is included."
 msgstr "Χρησιμοποιούνται μαζί με την περίοδο, το ελάχιστο ποσό και τον ελάχιστο αριθμό παραγγελιών παραπάνω. Χωρίς αυτά τα φίλτρα συμπεριλαμβάνονται όλοι οι συνδρομητές."
 
-#: admin/class-my-sms-wc-campaigns-page.php:432
+#: admin/class-my-sms-wc-campaigns-page.php:463
 msgid "Audience"
 msgstr "Κοινό"
 
-#: admin/class-my-sms-wc-campaigns-page.php:434
+#: admin/class-my-sms-wc-campaigns-page.php:465
 msgid "Preview audience"
 msgstr "Προεπισκόπηση κοινού"
 
-#: admin/class-my-sms-wc-campaigns-page.php:439
+#: admin/class-my-sms-wc-campaigns-page.php:470
 msgid "Save draft"
 msgstr "Αποθήκευση προσχεδίου"
 
-#: admin/class-my-sms-wc-campaigns-page.php:467
+#: admin/class-my-sms-wc-campaigns-page.php:498
 msgid "All campaigns"
 msgstr "Όλες οι καμπάνιες"
 
-#: admin/class-my-sms-wc-campaigns-page.php:470
-msgid "Status:"
-msgstr "Κατάσταση:"
-
 #. translators: 1: date from, 2: date to, 3: minimum total, 4: minimum orders.
-#: admin/class-my-sms-wc-campaigns-page.php:482
+#: admin/class-my-sms-wc-campaigns-page.php:522
 #, php-format
 msgid "Filters: from %1$s to %2$s, minimum spent %3$s, minimum orders %4$s."
 msgstr "Φίλτρα: από %1$s έως %2$s, ελάχιστο ποσό %3$s, ελάχιστες παραγγελίες %4$s."
 
-#: admin/class-my-sms-wc-campaigns-page.php:499
-#: admin/class-my-sms-wc-campaigns-page.php:559
-#: admin/class-my-sms-wc-sync-page.php:258
-msgid "Waiting"
-msgstr "Σε αναμονή"
-
-#: admin/class-my-sms-wc-campaigns-page.php:514
+#: admin/class-my-sms-wc-campaigns-page.php:554
 msgid "Edit"
 msgstr "Επεξεργασία"
 
-#: admin/class-my-sms-wc-campaigns-page.php:516
+#: admin/class-my-sms-wc-campaigns-page.php:556
 msgid "Start campaign"
 msgstr "Έναρξη καμπάνιας"
 
-#: admin/class-my-sms-wc-campaigns-page.php:520
-msgid "Pause"
-msgstr "Παύση"
-
-#: admin/class-my-sms-wc-campaigns-page.php:523
-msgid "Resume"
-msgstr "Συνέχιση"
-
-#: admin/class-my-sms-wc-campaigns-page.php:526
-msgid "Cancel"
-msgstr "Ακύρωση"
-
-#: admin/class-my-sms-wc-campaigns-page.php:529
+#: admin/class-my-sms-wc-campaigns-page.php:569
 #: admin/class-my-sms-wc-sync-page.php:297
 msgid "Delete"
 msgstr "Διαγραφή"
 
-#: admin/class-my-sms-wc-campaigns-page.php:555
-msgid "All"
-msgstr "Όλα"
-
-#: admin/class-my-sms-wc-campaigns-page.php:577
+#: admin/class-my-sms-wc-campaigns-page.php:617
 #: includes/class-my-sms-wc-consent.php:454
 msgid "Phone"
 msgstr "Τηλέφωνο"
 
-#: admin/class-my-sms-wc-campaigns-page.php:580
+#: admin/class-my-sms-wc-campaigns-page.php:620
 msgid "Details"
 msgstr "Λεπτομέρειες"
 
@@ -506,7 +692,7 @@ msgid "Channel"
 msgstr "Κανάλι"
 
 #: admin/class-my-sms-wc-settings-page.php:242
-#: includes/class-my-sms-wc-order-notifications.php:304
+#: includes/class-my-sms-wc-order-notifications.php:330
 msgid "SMS"
 msgstr "SMS"
 
@@ -605,8 +791,8 @@ msgid "Order status"
 msgstr "Κατάσταση παραγγελίας"
 
 #: admin/class-my-sms-wc-settings-page.php:380
-#: admin/class-my-sms-wc-settings-page.php:456
-#: admin/class-my-sms-wc-settings-page.php:510
+#: admin/class-my-sms-wc-settings-page.php:516
+#: admin/class-my-sms-wc-settings-page.php:595
 #: admin/class-my-sms-wc-sync-page.php:228
 #: admin/class-my-sms-wc-sync-page.php:243
 msgid "Enabled"
@@ -619,481 +805,48 @@ msgid "Enable messages for %s"
 msgstr "Ενεργοποίηση μηνυμάτων για: %s"
 
 #. translators: %d: number of languages with a translation.
-#: admin/class-my-sms-wc-settings-page.php:408
-#: admin/class-my-sms-wc-settings-page.php:467
+#: admin/class-my-sms-wc-settings-page.php:420
+#: admin/class-my-sms-wc-settings-page.php:539
 #, php-format
 msgid "Translations (%d filled)"
 msgstr "Μεταφράσεις (%d συμπληρωμένες)"
 
-#: admin/class-my-sms-wc-settings-page.php:417
-#: admin/class-my-sms-wc-settings-page.php:476
+#: admin/class-my-sms-wc-settings-page.php:441
+#: admin/class-my-sms-wc-settings-page.php:560
 msgid "Empty: the main message is used."
 msgstr "Κενό: χρησιμοποιείται το κύριο μήνυμα."
 
-#: admin/class-my-sms-wc-settings-page.php:428
+#: admin/class-my-sms-wc-settings-page.php:453
 msgid "Available variables"
 msgstr "Διαθέσιμες μεταβλητές"
 
-#: admin/class-my-sms-wc-settings-page.php:429
+#: admin/class-my-sms-wc-settings-page.php:454
 msgid "Click a variable to insert it into the message you are editing."
 msgstr "Πατήστε μια μεταβλητή για να εισαχθεί στο μήνυμα που επεξεργάζεστε."
 
-#: admin/class-my-sms-wc-settings-page.php:502
-msgid "Greek mobile numbers, one per line or separated by commas."
-msgstr "Ελληνικά κινητά, ένα ανά γραμμή ή χωρισμένα με κόμμα."
-
-#: includes/class-my-sms-wc-admin-notifications.php:26
-msgid "New order"
-msgstr "Νέα παραγγελία"
-
-#: includes/class-my-sms-wc-admin-notifications.php:27
-msgid "Cancelled order"
-msgstr "Ακυρωμένη παραγγελία"
-
-#: includes/class-my-sms-wc-admin-notifications.php:28
-msgid "Low stock"
-msgstr "Χαμηλό απόθεμα"
-
-#: includes/class-my-sms-wc-admin-notifications.php:29
-msgid "Out of stock"
-msgstr "Εξαντλημένο απόθεμα"
-
-#. translators: 1: event name, 2: phone number, 3: outcome message.
-#: includes/class-my-sms-wc-admin-notifications.php:234
-#, php-format
-msgid "my-sms: admin notification \"%1$s\" to %2$s: %3$s"
-msgstr "my-sms: ειδοποίηση διαχειριστή «%1$s» προς %2$s: %3$s"
-
-#: includes/class-my-sms-wc-admin-notifications.php:237
-msgid "sent"
-msgstr "εστάλη"
-
-#: includes/class-my-sms-wc-api-client.php:162
-msgid "No API token is configured."
-msgstr "Δεν έχει ρυθμιστεί API token."
-
-#: includes/class-my-sms-wc-api-client.php:295
-msgid "The number is on the blacklist (unsubscribed); not sent and not charged."
-msgstr "Ο αριθμός βρίσκεται στη blacklist (έχει διαγραφεί)· δεν στάλθηκε και δεν χρεώθηκε."
-
-#: includes/class-my-sms-wc-api-client.php:305
-msgid "Invalid API token."
-msgstr "Μη έγκυρο API token."
-
-#: includes/class-my-sms-wc-api-client.php:307
-msgid "Insufficient balance."
-msgstr "Ανεπαρκές υπόλοιπο."
-
-#: includes/class-my-sms-wc-api-client.php:321
-msgid "API rate limit reached."
-msgstr "Έγινε υπέρβαση του ορίου αιτημάτων του API."
-
-#: includes/class-my-sms-wc-api-client.php:333
-msgid "The API is temporarily unavailable."
-msgstr "Το API δεν είναι προσωρινά διαθέσιμο."
-
-#: includes/class-my-sms-wc-api-client.php:336
-msgid "Unexpected API response."
-msgstr "Μη αναμενόμενη απάντηση από το API."
-
-#: includes/class-my-sms-wc-api-client.php:352
-msgid "The API rejected the request."
-msgstr "Το API απέρριψε το αίτημα."
-
-#: includes/class-my-sms-wc-campaigns.php:62
-msgid "Draft"
-msgstr "Προσχέδιο"
-
-#: includes/class-my-sms-wc-campaigns.php:63
-msgid "Building audience"
-msgstr "Δημιουργία κοινού"
-
-#: includes/class-my-sms-wc-campaigns.php:64
-msgid "Sending"
-msgstr "Αποστολή"
-
-#: includes/class-my-sms-wc-campaigns.php:65
-msgid "Paused"
-msgstr "Σε παύση"
-
-#: includes/class-my-sms-wc-campaigns.php:66
-msgid "Paused: insufficient balance"
-msgstr "Σε παύση: ανεπαρκές υπόλοιπο"
-
-#: includes/class-my-sms-wc-campaigns.php:67
-msgid "Paused: error"
-msgstr "Σε παύση: σφάλμα"
-
-#: includes/class-my-sms-wc-campaigns.php:68
-msgid "Completed"
-msgstr "Ολοκληρώθηκε"
-
-#: includes/class-my-sms-wc-campaigns.php:69
-msgid "Cancelled"
-msgstr "Ακυρώθηκε"
-
-#: includes/class-my-sms-wc-campaigns.php:292
-msgid "Only draft campaigns can be started."
-msgstr "Μόνο τα προσχέδια καμπανιών μπορούν να ξεκινήσουν."
-
-#: includes/class-my-sms-wc-campaigns.php:296
-msgid "Add your API token first."
-msgstr "Προσθέστε πρώτα το API token σας."
-
-#: includes/class-my-sms-wc-campaigns.php:299
-msgid "Your my-sms.gr account does not support marketing messages yet, so campaigns are disabled."
-msgstr "Ο λογαριασμός σας στο my-sms.gr δεν υποστηρίζει ακόμη διαφημιστικά μηνύματα, γι' αυτό οι καμπάνιες είναι απενεργοποιημένες."
-
-#: includes/class-my-sms-wc-campaigns.php:302
-msgid "The message is empty or too long."
-msgstr "Το μήνυμα είναι κενό ή πολύ μεγάλο."
-
-#: includes/class-my-sms-wc-campaigns.php:510
-msgid "A campaign was paused because your my-sms.gr account no longer supports marketing messages."
-msgstr "Μια καμπάνια τέθηκε σε παύση επειδή ο λογαριασμός σας στο my-sms.gr δεν υποστηρίζει πλέον διαφημιστικά μηνύματα."
-
-#: includes/class-my-sms-wc-campaigns.php:515
-msgid "Marketing messages are not supported by the API."
-msgstr "Τα διαφημιστικά μηνύματα δεν υποστηρίζονται από το API."
-
-#: includes/class-my-sms-wc-consent.php:66
-msgid "I agree to receive promotional SMS and Viber messages. I can unsubscribe at any time."
-msgstr "Συμφωνώ να λαμβάνω διαφημιστικά μηνύματα SMS και Viber. Μπορώ να διαγραφώ οποιαδήποτε στιγμή."
-
-#: includes/class-my-sms-wc-consent.php:314
-msgid "Add a Greek mobile number (69XXXXXXXX) to your billing address to manage promotional messages."
-msgstr "Προσθέστε ένα ελληνικό κινητό (69XXXXXXXX) στη διεύθυνση χρέωσης για να διαχειριστείτε τα διαφημιστικά μηνύματα."
-
-#: includes/class-my-sms-wc-consent.php:341
-msgid "Your promotional message preference was not saved: add a valid Greek mobile number (69XXXXXXXX) to your billing address first."
-msgstr "Η προτίμησή σας για διαφημιστικά μηνύματα δεν αποθηκεύτηκε: προσθέστε πρώτα ένα έγκυρο ελληνικό κινητό (69XXXXXXXX) στη διεύθυνση χρέωσης."
-
-#: includes/class-my-sms-wc-consent.php:393
-msgid "When a message is sent, the customer's mobile number and the message text are transmitted to my-sms.gr, which delivers the SMS or Viber message. If a customer ticks the marketing opt-in box, we store their phone number, email, name, the time and the source of the consent so we can send them promotional messages until they withdraw it. Every promotional message contains an unsubscribe link."
-msgstr "Όταν στέλνεται ένα μήνυμα, ο αριθμός κινητού του πελάτη και το κείμενο του μηνύματος μεταδίδονται στο my-sms.gr, το οποίο παραδίδει το SMS ή το μήνυμα Viber. Αν ένας πελάτης τσεκάρει το πλαίσιο συγκατάθεσης για διαφημιστικά μηνύματα, αποθηκεύουμε τον αριθμό τηλεφώνου, το email, το όνομα, την ώρα και την πηγή της συγκατάθεσης, ώστε να μπορούμε να του στέλνουμε διαφημιστικά μηνύματα μέχρι να την ανακαλέσει. Κάθε διαφημιστικό μήνυμα περιέχει σύνδεσμο διαγραφής."
-
-#: includes/class-my-sms-wc-consent.php:393
-msgid "When a customer's personal data is erased, all consent data is deleted. Only a one-way keyed hash of the mobile number is kept, to make sure the number is not added to marketing campaigns again. It cannot be reversed and is not included in data exports."
-msgstr "Όταν διαγράφονται τα προσωπικά δεδομένα ενός πελάτη, διαγράφονται όλα τα δεδομένα συγκατάθεσης. Διατηρείται μόνο ένα μη αναστρέψιμο hash του κινητού, ώστε ο αριθμός να μην προστεθεί ξανά σε καμπάνιες μάρκετινγκ. Δεν μπορεί να επανέλθει στον αριθμό και δεν περιλαμβάνεται στις εξαγωγές δεδομένων."
-
-#: includes/class-my-sms-wc-consent.php:406
-#: includes/class-my-sms-wc-consent.php:420
-#: includes/class-my-sms-wc-consent.php:450
-msgid "Marketing consent (my-sms)"
-msgstr "Συγκατάθεση μάρκετινγκ (my-sms)"
-
-#: includes/class-my-sms-wc-consent.php:462
-msgid "Date (UTC)"
-msgstr "Ημερομηνία (UTC)"
-
-#: includes/class-my-sms-wc-consent.php:466
-msgid "Source"
-msgstr "Πηγή"
-
-#: includes/class-my-sms-wc-consent.php:529
-msgid "Only a one-way hash of the mobile number was kept, so the number is never added to marketing campaigns again. It cannot be turned back into the number."
-msgstr "Διατηρήθηκε μόνο ένα μη αναστρέψιμο hash του κινητού, ώστε ο αριθμός να μην προστεθεί ξανά σε καμπάνιες μάρκετινγκ. Δεν μπορεί να μετατραπεί πίσω στον αριθμό."
-
-#. translators: %s: current balance.
-#: includes/class-my-sms-wc-notices.php:143
-#, php-format
-msgid "Your my-sms.gr balance is low (%s). Top up to keep order notifications flowing."
-msgstr "Το υπόλοιπό σας στο my-sms.gr είναι χαμηλό (%s). Κάντε ανανέωση για να συνεχίσουν οι ειδοποιήσεις παραγγελιών."
-
-#: includes/class-my-sms-wc-customer-messages.php:130
-#: includes/class-my-sms-wc-notices.php:191
-#: includes/class-my-sms-wc-notices.php:201
-#: includes/class-my-sms-wc-order-notifications.php:215
-msgid "my-sms:"
-msgstr "my-sms:"
-
-#. translators: %d: number of notices that are not shown.
-#: includes/class-my-sms-wc-notices.php:205
-#, php-format
-msgid "%d more notice. Dismiss the ones above to see it."
-msgid_plural "%d more notices. Dismiss the ones above to see them."
-msgstr[0] "%d ακόμη ειδοποίηση. Κλείστε τις παραπάνω για να τη δείτε."
-msgstr[1] "%d ακόμη ειδοποιήσεις. Κλείστε τις παραπάνω για να τις δείτε."
-
-#: includes/class-my-sms-wc-notices.php:194
-msgid "Dismiss"
-msgstr "Απόρριψη"
-
-#. translators: %s: order status name.
-#: includes/class-my-sms-wc-order-notifications.php:178
-#, php-format
-msgid "status \"%s\""
-msgstr "κατάσταση «%s»"
-
-#: includes/class-my-sms-wc-order-notifications.php:209
-msgid "No valid Greek mobile number (69XXXXXXXX) on this order."
-msgstr "Δεν υπάρχει έγκυρο ελληνικό κινητό (69XXXXXXXX) σε αυτή την παραγγελία."
-
-#. translators: 1: channel name, 2: label, 3: phone number, 4: message id.
-#: includes/class-my-sms-wc-order-notifications.php:220
-#, php-format
-msgid "%1$s sent for %2$s to %3$s (message ID: %4$s)."
-msgstr "%1$s εστάλη για %2$s προς %3$s (ID μηνύματος: %4$s)."
-
-#. translators: 1: label, 2: reason.
-#: includes/class-my-sms-wc-order-notifications.php:232
-#, php-format
-msgid "Message for %1$s was not sent: %2$s"
-msgstr "Το μήνυμα για %1$s δεν στάλθηκε: %2$s"
-
-#. translators: %s: label.
-#: includes/class-my-sms-wc-order-notifications.php:239
-#, php-format
-msgid "Message for %s was not sent again: the same text went to this number within the last hour."
-msgstr "Το μήνυμα για %s δεν στάλθηκε ξανά: το ίδιο κείμενο πήγε στον αριθμό αυτόν την τελευταία ώρα."
-
-#. translators: 1: label, 2: error message, 3: seconds until retry.
-#: includes/class-my-sms-wc-order-notifications.php:249
-#, php-format
-msgid "Message for %1$s failed (%2$s). Retrying in about %3$d seconds."
-msgstr "Το μήνυμα για %1$s απέτυχε (%2$s). Νέα προσπάθεια σε περίπου %3$d δευτερόλεπτα."
-
-#. translators: 1: label, 2: error message.
-#: includes/class-my-sms-wc-order-notifications.php:257
-#, php-format
-msgid "Message for %1$s failed: %2$s"
-msgstr "Το μήνυμα για %1$s απέτυχε: %2$s"
-
-#: includes/class-my-sms-wc-order-notifications.php:281
-msgid "A message was not sent because your balance is insufficient."
-msgstr "Ένα μήνυμα δεν στάλθηκε επειδή το υπόλοιπό σας δεν επαρκεί."
-
-#: includes/class-my-sms-wc-order-notifications.php:284
-msgid "The API token was rejected. Check the connection settings."
-msgstr "Το API token απορρίφθηκε. Ελέγξτε τις ρυθμίσεις σύνδεσης."
-
-#: includes/class-my-sms-wc-order-notifications.php:287
-msgid "The selected sender name is not valid any more. Choose another one in the connection settings."
-msgstr "Το όνομα αποστολέα που επιλέξατε δεν είναι πλέον έγκυρο. Επιλέξτε άλλο στις ρυθμίσεις σύνδεσης."
-
-#: includes/class-my-sms-wc-order-notifications.php:300
-msgid "Viber message"
-msgstr "Μήνυμα Viber"
-
-#: includes/class-my-sms-wc-order-notifications.php:302
-msgid "Viber message with SMS fallback"
-msgstr "Μήνυμα Viber με εφεδρικό SMS"
-
-#: includes/class-my-sms-wc-plugin.php:266
-msgid "my-sms.gr – SMS & Viber Notifications for WooCommerce requires WooCommerce to be installed and active."
-msgstr "Το my-sms.gr – SMS & Viber Notifications for WooCommerce απαιτεί να είναι εγκατεστημένο και ενεργό το WooCommerce."
-
-#: includes/class-my-sms-wc-public-api.php:67
-msgid "The message request was rejected by a filter."
-msgstr "Το αίτημα αποστολής μηνύματος απορρίφθηκε από φίλτρο."
-
-#: includes/class-my-sms-wc-sender.php:121
-msgid "No valid Greek mobile number (69XXXXXXXX) is available."
-msgstr "Δεν υπάρχει διαθέσιμο έγκυρο ελληνικό κινητό (69XXXXXXXX)."
-
-#: includes/class-my-sms-wc-sender.php:124
-msgid "The message is empty."
-msgstr "Το μήνυμα είναι κενό."
-
-#: includes/class-my-sms-wc-sender.php:129
-msgid "The message is longer than the 1000 character limit."
-msgstr "Το μήνυμα ξεπερνά το όριο των 1000 χαρακτήρων."
-
-#: includes/class-my-sms-wc-sender.php:142
-msgid "Probably already sent by an earlier attempt that timed out."
-msgstr "Πιθανότατα έχει ήδη σταλεί από προηγούμενη προσπάθεια που έληξε λόγω χρονικού ορίου."
-
-#. translators: %s: comma separated list of rejected numbers.
-#: includes/class-my-sms-wc-settings.php:337
-#, php-format
-msgid "These numbers are not valid Greek mobile numbers and were removed: %s"
-msgstr "Αυτοί οι αριθμοί δεν είναι έγκυρα ελληνικά κινητά και αφαιρέθηκαν: %s"
-
-#: includes/class-my-sms-wc-template.php:53
-msgid "Billing first name"
-msgstr "Όνομα χρέωσης"
-
-#: includes/class-my-sms-wc-template.php:54
-msgid "Billing last name"
-msgstr "Επώνυμο χρέωσης"
-
-#: includes/class-my-sms-wc-template.php:55
-#: includes/class-my-sms-wc-template.php:129
-msgid "Billing full name"
-msgstr "Πλήρες όνομα χρέωσης"
-
-#: includes/class-my-sms-wc-template.php:56
-#: includes/class-my-sms-wc-template.php:127
-msgid "Order number"
-msgstr "Αριθμός παραγγελίας"
-
-#: includes/class-my-sms-wc-template.php:57
-msgid "Order ID"
-msgstr "ID παραγγελίας"
-
-#: includes/class-my-sms-wc-template.php:58
-#: includes/class-my-sms-wc-template.php:128
-msgid "Order total"
-msgstr "Σύνολο παραγγελίας"
-
-#: includes/class-my-sms-wc-template.php:60
-msgid "Order date"
-msgstr "Ημερομηνία παραγγελίας"
-
-#: includes/class-my-sms-wc-template.php:61
-msgid "Ordered items"
-msgstr "Προϊόντα παραγγελίας"
-
-#: includes/class-my-sms-wc-template.php:62
-msgid "Payment method"
-msgstr "Τρόπος πληρωμής"
-
-#: includes/class-my-sms-wc-template.php:63
-msgid "Shipping method"
-msgstr "Τρόπος αποστολής"
-
-#: includes/class-my-sms-wc-template.php:64
-msgid "Tracking number"
-msgstr "Αριθμός αποστολής (tracking)"
-
-#: includes/class-my-sms-wc-template.php:65
-msgid "Tracking link"
-msgstr "Σύνδεσμος παρακολούθησης"
-
-#: includes/class-my-sms-wc-template.php:66
-#: includes/class-my-sms-wc-template.php:94
-#: includes/class-my-sms-wc-template.php:108
-#: includes/class-my-sms-wc-template.php:123
-#: includes/class-my-sms-wc-template.php:131
-msgid "Shop name"
-msgstr "Όνομα καταστήματος"
-
-#: includes/class-my-sms-wc-template.php:67
-#: includes/class-my-sms-wc-template.php:95
-msgid "Shop URL"
-msgstr "URL καταστήματος"
-
-#: includes/class-my-sms-wc-template.php:68
-msgid "Billing phone"
-msgstr "Τηλέφωνο χρέωσης"
-
-#: includes/class-my-sms-wc-template.php:69
-msgid "Order link"
-msgstr "Σύνδεσμος παραγγελίας"
-
-#: includes/class-my-sms-wc-template.php:92
-#: includes/class-my-sms-wc-template.php:106
-msgid "First name"
-msgstr "Όνομα"
-
-#: includes/class-my-sms-wc-template.php:93
-#: includes/class-my-sms-wc-template.php:107
-msgid "Last name"
-msgstr "Επώνυμο"
-
-#: includes/class-my-sms-wc-template.php:121
-msgid "Product name"
-msgstr "Όνομα προϊόντος"
-
-#: includes/class-my-sms-wc-template.php:122
-msgid "Stock quantity"
-msgstr "Ποσότητα αποθέματος"
-
-#: includes/class-my-sms-wc-template.php:253
-msgid "Hello {first_name}, we received your order #{order_number} ({order_total}) and it is being processed. {shop_name}"
-msgstr "Γεια σας {first_name}, η παραγγελία σας #{order_number} ({order_total}) παρελήφθη και βρίσκεται σε επεξεργασία. {shop_name}"
-
-#: includes/class-my-sms-wc-template.php:255
-msgid "Hello {first_name}, your order #{order_number} has been completed and shipped. Thank you! {shop_name}"
-msgstr "Γεια σας {first_name}, η παραγγελία σας #{order_number} ολοκληρώθηκε και αποστάλθηκε. Ευχαριστούμε! {shop_name}"
-
-#: includes/class-my-sms-wc-template.php:257
-msgid "Hello {first_name}, your order #{order_number} is on hold until we confirm your payment. {shop_name}"
-msgstr "Γεια σας {first_name}, η παραγγελία σας #{order_number} είναι σε αναμονή μέχρι να επιβεβαιωθεί η πληρωμή. {shop_name}"
-
-#: includes/class-my-sms-wc-template.php:259
-msgid "Hello {first_name}, your order #{order_number} is waiting for payment. {shop_name}"
-msgstr "Γεια σας {first_name}, η παραγγελία σας #{order_number} αναμένει πληρωμή. {shop_name}"
-
-#: includes/class-my-sms-wc-template.php:261
-msgid "Hello {first_name}, your order #{order_number} has been cancelled. {shop_name}"
-msgstr "Γεια σας {first_name}, η παραγγελία σας #{order_number} ακυρώθηκε. {shop_name}"
-
-#: includes/class-my-sms-wc-template.php:263
-msgid "Hello {first_name}, your order #{order_number} has been refunded. {shop_name}"
-msgstr "Γεια σας {first_name}, η παραγγελία σας #{order_number} επιστράφηκε. {shop_name}"
-
-#: includes/class-my-sms-wc-template.php:265
-msgid "Hello {first_name}, the payment for your order #{order_number} failed. Please try again. {shop_name}"
-msgstr "Γεια σας {first_name}, η πληρωμή της παραγγελίας σας #{order_number} απέτυχε. Παρακαλούμε δοκιμάστε ξανά. {shop_name}"
-
-#: includes/class-my-sms-wc-template.php:267
-msgid "Hello {first_name}, the status of your order #{order_number} is now: {order_status}. {shop_name}"
-msgstr "Γεια σας {first_name}, η κατάσταση της παραγγελίας σας #{order_number} είναι τώρα: {order_status}. {shop_name}"
-
-#: includes/class-my-sms-wc-template.php:293
-msgid "Order #{order_number} ({order_total}) by {full_name} was cancelled. {shop_name}"
-msgstr "Η παραγγελία #{order_number} ({order_total}) του/της {full_name} ακυρώθηκε. {shop_name}"
-
-#: includes/class-my-sms-wc-template.php:295
-msgid "Low stock: {product_name} has {stock_quantity} left. {shop_name}"
-msgstr "Χαμηλό απόθεμα: το προϊόν {product_name} έχει απομείνει {stock_quantity}. {shop_name}"
-
-#: includes/class-my-sms-wc-template.php:297
-msgid "Out of stock: {product_name}. {shop_name}"
-msgstr "Εξαντλήθηκε το προϊόν: {product_name}. {shop_name}"
-
-#: includes/class-my-sms-wc-template.php:299
-msgid "New order #{order_number} ({order_total}) by {full_name}. {shop_name}"
-msgstr "Νέα παραγγελία #{order_number} ({order_total}) από {full_name}. {shop_name}"
-
-#: includes/my-sms-wc-functions.php:24
-msgid "The my-sms.gr plugin is not loaded yet or WooCommerce is not active."
-msgstr "Το πρόσθετο my-sms.gr δεν έχει φορτωθεί ακόμη ή το WooCommerce δεν είναι ενεργό."
-
-#: includes/class-my-sms-wc-customer-messages.php:33
-msgid "Note to customer"
-msgstr "Σημείωση προς τον πελάτη"
-
-#: includes/class-my-sms-wc-customer-messages.php:34
-msgid "Sent when you add an order note with \"Note to customer\". Notes that are private are never sent."
-msgstr "Στέλνεται όταν προσθέτετε σημείωση παραγγελίας με «Σημείωση προς τον πελάτη». Οι ιδιωτικές σημειώσεις δεν στέλνονται ποτέ."
-
-#: includes/class-my-sms-wc-customer-messages.php:37
-msgid "Welcome message"
-msgstr "Μήνυμα καλωσορίσματος"
-
-#: includes/class-my-sms-wc-customer-messages.php:38
-msgid "Sent once to a new customer account when it has a Greek mobile number in the billing phone (for example an account created at checkout)."
-msgstr "Στέλνεται μία φορά σε νέο λογαριασμό πελάτη όταν έχει ελληνικό κινητό στο τηλέφωνο χρέωσης (για παράδειγμα λογαριασμός που δημιουργείται στο checkout)."
-
-#: includes/class-my-sms-wc-customer-messages.php:179
-msgid "a note to the customer"
-msgstr "σημείωση προς τον πελάτη"
-
-#: includes/class-my-sms-wc-customer-messages.php:251
-msgid "No valid Greek mobile number (69XXXXXXXX) on this account."
-msgstr "Δεν υπάρχει έγκυρο ελληνικό κινητό (69XXXXXXXX) σε αυτόν τον λογαριασμό."
-
-#: includes/class-my-sms-wc-template.php:80
-msgid "Note text"
-msgstr "Κείμενο σημείωσης"
-
-#: includes/class-my-sms-wc-template.php:279
-msgid "Hello {first_name}, welcome to {shop_name}! Your account has been created. {shop_url}"
-msgstr "Γεια σας {first_name}, καλώς ήρθατε στο {shop_name}! Ο λογαριασμός σας δημιουργήθηκε. {shop_url}"
-
-#: includes/class-my-sms-wc-template.php:281
-msgid "Hello {first_name}, new update on your order #{order_number}: {note} {shop_name}"
-msgstr "Γεια σας {first_name}, νέα ενημέρωση για την παραγγελία σας #{order_number}: {note} {shop_name}"
-
-#: admin/class-my-sms-wc-settings-page.php:431
+#: admin/class-my-sms-wc-settings-page.php:456
 msgid "Other messages to the customer"
 msgstr "Άλλα μηνύματα προς τον πελάτη"
 
-#: admin/class-my-sms-wc-admin.php:111
-msgid "Contacts & Segments"
-msgstr "Επαφές και τμήματα"
+#: admin/class-my-sms-wc-settings-page.php:587
+msgid "Greek mobile numbers, one per line or separated by commas."
+msgstr "Ελληνικά κινητά, ένα ανά γραμμή ή χωρισμένα με κόμμα."
+
+#: admin/class-my-sms-wc-sync-page.php:67
+msgid "no consent"
+msgstr "χωρίς συναίνεση"
+
+#: admin/class-my-sms-wc-sync-page.php:68
+msgid "blocked number"
+msgstr "αποκλεισμένος αριθμός"
+
+#. translators: %d: number of withdrawals.
+#: admin/class-my-sms-wc-sync-page.php:82
+#, php-format
+msgid "%d consent withdrawal could not be delivered to my-sms.gr yet. It keeps being retried (at most once a day). Check the API token and the connection."
+msgid_plural "%d consent withdrawals could not be delivered to my-sms.gr yet. They keep being retried (at most once a day). Check the API token and the connection."
+msgstr[0] "Μία ανάκληση συναίνεσης δεν έχει παραδοθεί ακόμα στο my-sms.gr. Επαναλαμβάνεται (το πολύ μία φορά την ημέρα). Ελέγξτε το API token και τη σύνδεση."
+msgstr[1] "%d ανακλήσεις συναίνεσης δεν έχουν παραδοθεί ακόμα στο my-sms.gr. Επαναλαμβάνονται (το πολύ μία φορά την ημέρα). Ελέγξτε το API token και τη σύνδεση."
 
 #: admin/class-my-sms-wc-sync-page.php:103
 msgid "Settings saved."
@@ -1154,6 +907,10 @@ msgstr "Το my-sms.gr απέρριψε το API token. Οι εγγραφές σ
 #: admin/class-my-sms-wc-sync-page.php:220
 msgid "Contact sync"
 msgstr "Συγχρονισμός επαφών"
+
+#: admin/class-my-sms-wc-sync-page.php:221
+msgid "Customers who tick the marketing consent box are sent to my-sms.gr as contacts, together with their consent. Withdrawals (My Account, a changed phone number, a deleted account) are sent too. Nothing else is sent while this is off, except withdrawals of consent for numbers that were already synced."
+msgstr "Οι πελάτες που τσεκάρουν το πλαίσιο συναίνεσης για διαφημιστικά μηνύματα στέλνονται στο my-sms.gr ως επαφές, μαζί με τη συναίνεσή τους. Στέλνονται και οι ανακλήσεις (Ο λογαριασμός μου, αλλαγή κινητού, διαγραφή λογαριασμού). Όσο είναι απενεργοποιημένο δεν στέλνεται τίποτα άλλο, εκτός από ανακλήσεις συναίνεσης για αριθμούς που έχουν ήδη συγχρονιστεί."
 
 #: admin/class-my-sms-wc-sync-page.php:227
 msgid "Sync contacts and consent"
@@ -1298,13 +1055,376 @@ msgstr "Κινητό τηλέφωνο (προαιρετικό)"
 msgid "Enter a valid Greek mobile number (69XXXXXXXX) to receive promotional messages."
 msgstr "Εισαγάγετε έγκυρο ελληνικό κινητό (69XXXXXXXX) για να λαμβάνετε διαφημιστικά μηνύματα."
 
+#: includes/class-my-sms-wc-admin-notifications.php:26
+msgid "New order"
+msgstr "Νέα παραγγελία"
+
+#: includes/class-my-sms-wc-admin-notifications.php:27
+msgid "Cancelled order"
+msgstr "Ακυρωμένη παραγγελία"
+
+#: includes/class-my-sms-wc-admin-notifications.php:28
+msgid "Low stock"
+msgstr "Χαμηλό απόθεμα"
+
+#: includes/class-my-sms-wc-admin-notifications.php:29
+msgid "Out of stock"
+msgstr "Εξαντλημένο απόθεμα"
+
+#. translators: 1: event name, 2: phone number, 3: outcome message.
+#: includes/class-my-sms-wc-admin-notifications.php:242
+#, php-format
+msgid "my-sms: admin notification \"%1$s\" to %2$s: %3$s"
+msgstr "my-sms: ειδοποίηση διαχειριστή «%1$s» προς %2$s: %3$s"
+
+#: includes/class-my-sms-wc-admin-notifications.php:245
+msgid "sent"
+msgstr "εστάλη"
+
+#: includes/class-my-sms-wc-api-client.php:162
+msgid "No API token is configured."
+msgstr "Δεν έχει ρυθμιστεί API token."
+
+#: includes/class-my-sms-wc-api-client.php:295
+msgid "The number is on the blacklist (unsubscribed); not sent and not charged."
+msgstr "Ο αριθμός βρίσκεται στη blacklist (έχει διαγραφεί)· δεν στάλθηκε και δεν χρεώθηκε."
+
+#: includes/class-my-sms-wc-api-client.php:305
+msgid "Invalid API token."
+msgstr "Μη έγκυρο API token."
+
+#: includes/class-my-sms-wc-api-client.php:307
+msgid "Insufficient balance."
+msgstr "Ανεπαρκές υπόλοιπο."
+
+#: includes/class-my-sms-wc-api-client.php:321
+msgid "API rate limit reached."
+msgstr "Έγινε υπέρβαση του ορίου αιτημάτων του API."
+
+#: includes/class-my-sms-wc-api-client.php:333
+msgid "The API is temporarily unavailable."
+msgstr "Το API δεν είναι προσωρινά διαθέσιμο."
+
+#: includes/class-my-sms-wc-api-client.php:336
+msgid "Unexpected API response."
+msgstr "Μη αναμενόμενη απάντηση από το API."
+
+#: includes/class-my-sms-wc-api-client.php:352
+msgid "The API rejected the request."
+msgstr "Το API απέρριψε το αίτημα."
+
+#: includes/class-my-sms-wc-bulk.php:57
+#: includes/class-my-sms-wc-campaigns.php:62
+msgid "Draft"
+msgstr "Προσχέδιο"
+
+#: includes/class-my-sms-wc-bulk.php:58
+#: includes/class-my-sms-wc-campaigns.php:64
+msgid "Sending"
+msgstr "Αποστολή"
+
+#: includes/class-my-sms-wc-bulk.php:59
+#: includes/class-my-sms-wc-campaigns.php:65
+msgid "Paused"
+msgstr "Σε παύση"
+
+#: includes/class-my-sms-wc-bulk.php:60
+#: includes/class-my-sms-wc-campaigns.php:66
+msgid "Paused: insufficient balance"
+msgstr "Σε παύση: ανεπαρκές υπόλοιπο"
+
+#: includes/class-my-sms-wc-bulk.php:61
+#: includes/class-my-sms-wc-campaigns.php:67
+msgid "Paused: error"
+msgstr "Σε παύση: σφάλμα"
+
+#: includes/class-my-sms-wc-bulk.php:62
+#: includes/class-my-sms-wc-campaigns.php:68
+msgid "Completed"
+msgstr "Ολοκληρώθηκε"
+
+#: includes/class-my-sms-wc-bulk.php:63
+#: includes/class-my-sms-wc-campaigns.php:69
+msgid "Cancelled"
+msgstr "Ακυρώθηκε"
+
+#: includes/class-my-sms-wc-bulk.php:75
+msgid "The order no longer exists."
+msgstr "Η παραγγελία δεν υπάρχει πια."
+
+#: includes/class-my-sms-wc-bulk.php:76
+msgid "The order has no phone number."
+msgstr "Η παραγγελία δεν έχει τηλέφωνο."
+
+#: includes/class-my-sms-wc-bulk.php:77
+msgid "Landline number: only mobile numbers can be messaged."
+msgstr "Σταθερό τηλέφωνο: μπορούν να λάβουν μήνυμα μόνο κινητά."
+
+#: includes/class-my-sms-wc-bulk.php:78
+#: includes/class-my-sms-wc-order-notifications.php:231
+msgid "No valid Greek mobile number (69XXXXXXXX) on this order."
+msgstr "Δεν υπάρχει έγκυρο ελληνικό κινητό (69XXXXXXXX) σε αυτή την παραγγελία."
+
+#: includes/class-my-sms-wc-bulk.php:79
+msgid "The same mobile number is already used by another selected order."
+msgstr "Το ίδιο κινητό χρησιμοποιείται ήδη σε άλλη επιλεγμένη παραγγελία."
+
+#: includes/class-my-sms-wc-bulk.php:80 includes/class-my-sms-wc-bulk.php:129
+msgid "The message is longer than the 1000 character limit."
+msgstr "Το μήνυμα ξεπερνά το όριο των 1000 χαρακτήρων."
+
+#: includes/class-my-sms-wc-bulk.php:81 includes/class-my-sms-wc-bulk.php:126
+#: includes/class-my-sms-wc-sender.php:140
+msgid "The message is empty."
+msgstr "Το μήνυμα είναι κενό."
+
+#: includes/class-my-sms-wc-bulk.php:82
+msgid "The same text went to this number within the last hour."
+msgstr "Το ίδιο κείμενο στάλθηκε σε αυτό το νούμερο την τελευταία ώρα."
+
+#. translators: %s: list of variables.
+#: includes/class-my-sms-wc-bulk.php:134
+#, php-format
+msgid "Unknown variables: %s"
+msgstr "Άγνωστες μεταβλητές: %s"
+
+#: includes/class-my-sms-wc-bulk.php:272
+msgid "No orders were selected."
+msgstr "Δεν επιλέχθηκαν παραγγελίες."
+
+#: includes/class-my-sms-wc-bulk.php:407 includes/class-my-sms-wc-bulk.php:423
+msgid "Only a prepared run can be started."
+msgstr "Μπορεί να ξεκινήσει μόνο μια έτοιμη αποστολή."
+
+#: includes/class-my-sms-wc-bulk.php:411
+#: includes/class-my-sms-wc-campaigns.php:313
+msgid "Add your API token first."
+msgstr "Προσθέστε πρώτα το API token σας."
+
+#: includes/class-my-sms-wc-bulk.php:415
+msgid "There are no recipients to send to."
+msgstr "Δεν υπάρχουν παραλήπτες."
+
+#: includes/class-my-sms-wc-bulk.php:418
+msgid "Please confirm the estimated number of messages before sending."
+msgstr "Επιβεβαιώστε τον εκτιμώμενο αριθμό μηνυμάτων πριν την αποστολή."
+
+#: includes/class-my-sms-wc-bulk.php:520
+msgid "my-sms.gr:"
+msgstr "my-sms.gr:"
+
+#. translators: %s: reason.
+#: includes/class-my-sms-wc-bulk.php:591 includes/class-my-sms-wc-bulk.php:642
+#, php-format
+msgid "message not sent: %s"
+msgstr "το μήνυμα δεν στάλθηκε: %s"
+
+#. translators: 1: channel name, 2: phone number, 3: message ID.
+#: includes/class-my-sms-wc-bulk.php:618
+#, php-format
+msgid "message sent (%1$s) to %2$s (message ID: %3$s)."
+msgstr "μήνυμα στάλθηκε (%1$s) στο %2$s (ID μηνύματος: %3$s)."
+
+#: includes/class-my-sms-wc-bulk.php:659
+msgid "The my-sms.gr API is rate limiting requests. Sending continues automatically."
+msgstr "Το API του my-sms.gr περιορίζει τα αιτήματα. Η αποστολή συνεχίζεται αυτόματα."
+
+#: includes/class-my-sms-wc-bulk.php:664
+msgid "The my-sms.gr API kept rate limiting requests for over 30 minutes. Resume later."
+msgstr "Το API του my-sms.gr περιόριζε τα αιτήματα για πάνω από 30 λεπτά. Συνεχίστε αργότερα."
+
+#. translators: %s: error message.
+#: includes/class-my-sms-wc-bulk.php:681
+#, php-format
+msgid "message failed: %s"
+msgstr "το μήνυμα απέτυχε: %s"
+
+#: includes/class-my-sms-wc-campaigns.php:63
+msgid "Building audience"
+msgstr "Δημιουργία κοινού"
+
+#: includes/class-my-sms-wc-campaigns.php:309
+msgid "Only draft campaigns can be started."
+msgstr "Μόνο τα προσχέδια καμπανιών μπορούν να ξεκινήσουν."
+
+#: includes/class-my-sms-wc-campaigns.php:316
+msgid "Your my-sms.gr account does not support marketing messages yet, so campaigns are disabled."
+msgstr "Ο λογαριασμός σας στο my-sms.gr δεν υποστηρίζει ακόμη διαφημιστικά μηνύματα, γι' αυτό οι καμπάνιες είναι απενεργοποιημένες."
+
+#: includes/class-my-sms-wc-campaigns.php:320
+msgid "The message is empty or too long."
+msgstr "Το μήνυμα είναι κενό ή πολύ μεγάλο."
+
+#: includes/class-my-sms-wc-campaigns.php:528
+msgid "A campaign was paused because your my-sms.gr account no longer supports marketing messages."
+msgstr "Μια καμπάνια τέθηκε σε παύση επειδή ο λογαριασμός σας στο my-sms.gr δεν υποστηρίζει πλέον διαφημιστικά μηνύματα."
+
+#: includes/class-my-sms-wc-campaigns.php:533
+msgid "Marketing messages are not supported by the API."
+msgstr "Τα διαφημιστικά μηνύματα δεν υποστηρίζονται από το API."
+
+#: includes/class-my-sms-wc-consent.php:66
+msgid "I agree to receive promotional SMS and Viber messages. I can unsubscribe at any time."
+msgstr "Συμφωνώ να λαμβάνω διαφημιστικά μηνύματα SMS και Viber. Μπορώ να διαγραφώ οποιαδήποτε στιγμή."
+
 #: includes/class-my-sms-wc-consent.php:278
 msgid "not synced"
 msgstr "δεν έχει συγχρονιστεί"
 
+#: includes/class-my-sms-wc-consent.php:314
+msgid "Add a Greek mobile number (69XXXXXXXX) to your billing address to manage promotional messages."
+msgstr "Προσθέστε ένα ελληνικό κινητό (69XXXXXXXX) στη διεύθυνση χρέωσης για να διαχειριστείτε τα διαφημιστικά μηνύματα."
+
+#: includes/class-my-sms-wc-consent.php:341
+msgid "Your promotional message preference was not saved: add a valid Greek mobile number (69XXXXXXXX) to your billing address first."
+msgstr "Η προτίμησή σας για διαφημιστικά μηνύματα δεν αποθηκεύτηκε: προσθέστε πρώτα ένα έγκυρο ελληνικό κινητό (69XXXXXXXX) στη διεύθυνση χρέωσης."
+
+#: includes/class-my-sms-wc-consent.php:393
+msgid "When a message is sent, the customer's mobile number and the message text are transmitted to my-sms.gr, which delivers the SMS or Viber message. If a customer ticks the marketing opt-in box, we store their phone number, email, name, the time and the source of the consent so we can send them promotional messages until they withdraw it. Every promotional message contains an unsubscribe link."
+msgstr "Όταν στέλνεται ένα μήνυμα, ο αριθμός κινητού του πελάτη και το κείμενο του μηνύματος μεταδίδονται στο my-sms.gr, το οποίο παραδίδει το SMS ή το μήνυμα Viber. Αν ένας πελάτης τσεκάρει το πλαίσιο συγκατάθεσης για διαφημιστικά μηνύματα, αποθηκεύουμε τον αριθμό τηλεφώνου, το email, το όνομα, την ώρα και την πηγή της συγκατάθεσης, ώστε να μπορούμε να του στέλνουμε διαφημιστικά μηνύματα μέχρι να την ανακαλέσει. Κάθε διαφημιστικό μήνυμα περιέχει σύνδεσμο διαγραφής."
+
 #: includes/class-my-sms-wc-consent.php:393
 msgid "If contact syncing is enabled, the mobile number, the name, the consent record and the segments the customer belongs to (for example customers who bought a product or left a cart) are sent to my-sms.gr, and the queued calls are kept in a local table: finished entries for 30 days and failed ones for 90 days. When data is erased or an account is deleted, the consent is withdrawn at my-sms.gr and only the bare mobile number stays in the local queue until it is pruned."
 msgstr "Αν ο συγχρονισμός επαφών είναι ενεργός, το κινητό, το όνομα, η καταγραφή συναίνεσης και τα τμήματα στα οποία ανήκει ο πελάτης (π.χ. πελάτες που αγόρασαν ένα προϊόν ή άφησαν καλάθι) στέλνονται στο my-sms.gr, και οι εκκρεμείς κλήσεις διατηρούνται σε τοπικό πίνακα: οι ολοκληρωμένες για 30 ημέρες και οι αποτυχημένες για 90. Όταν διαγράφονται δεδομένα ή ένας λογαριασμός, η συναίνεση ανακαλείται στο my-sms.gr και στην τοπική ουρά μένει μόνο το κινητό χωρίς άλλα στοιχεία μέχρι να καθαριστεί."
+
+#: includes/class-my-sms-wc-consent.php:393
+msgid "When a customer's personal data is erased, all consent data is deleted. Only a one-way keyed hash of the mobile number is kept, to make sure the number is not added to marketing campaigns again. It cannot be reversed and is not included in data exports."
+msgstr "Όταν διαγράφονται τα προσωπικά δεδομένα ενός πελάτη, διαγράφονται όλα τα δεδομένα συγκατάθεσης. Διατηρείται μόνο ένα μη αναστρέψιμο hash του κινητού, ώστε ο αριθμός να μην προστεθεί ξανά σε καμπάνιες μάρκετινγκ. Δεν μπορεί να επανέλθει στον αριθμό και δεν περιλαμβάνεται στις εξαγωγές δεδομένων."
+
+#: includes/class-my-sms-wc-consent.php:406
+#: includes/class-my-sms-wc-consent.php:420
+#: includes/class-my-sms-wc-consent.php:450
+msgid "Marketing consent (my-sms)"
+msgstr "Συγκατάθεση μάρκετινγκ (my-sms)"
+
+#: includes/class-my-sms-wc-consent.php:462
+msgid "Date (UTC)"
+msgstr "Ημερομηνία (UTC)"
+
+#: includes/class-my-sms-wc-consent.php:466
+msgid "Source"
+msgstr "Πηγή"
+
+#: includes/class-my-sms-wc-consent.php:529
+msgid "Only a one-way hash of the mobile number was kept, so the number is never added to marketing campaigns again. It cannot be turned back into the number."
+msgstr "Διατηρήθηκε μόνο ένα μη αναστρέψιμο hash του κινητού, ώστε ο αριθμός να μην προστεθεί ξανά σε καμπάνιες μάρκετινγκ. Δεν μπορεί να μετατραπεί πίσω στον αριθμό."
+
+#: includes/class-my-sms-wc-customer-messages.php:33
+msgid "Note to customer"
+msgstr "Σημείωση προς τον πελάτη"
+
+#: includes/class-my-sms-wc-customer-messages.php:34
+msgid "Sent when you add an order note with \"Note to customer\". Notes that are private are never sent."
+msgstr "Στέλνεται όταν προσθέτετε σημείωση παραγγελίας με «Σημείωση προς τον πελάτη». Οι ιδιωτικές σημειώσεις δεν στέλνονται ποτέ."
+
+#: includes/class-my-sms-wc-customer-messages.php:37
+msgid "Welcome message"
+msgstr "Μήνυμα καλωσορίσματος"
+
+#: includes/class-my-sms-wc-customer-messages.php:38
+msgid "Sent once to a new customer account when it has a Greek mobile number in the billing phone (for example an account created at checkout)."
+msgstr "Στέλνεται μία φορά σε νέο λογαριασμό πελάτη όταν έχει ελληνικό κινητό στο τηλέφωνο χρέωσης (για παράδειγμα λογαριασμός που δημιουργείται στο checkout)."
+
+#: includes/class-my-sms-wc-customer-messages.php:131
+#: includes/class-my-sms-wc-notices.php:191
+#: includes/class-my-sms-wc-notices.php:201
+#: includes/class-my-sms-wc-order-notifications.php:241
+msgid "my-sms:"
+msgstr "my-sms:"
+
+#: includes/class-my-sms-wc-customer-messages.php:181
+msgid "a note to the customer"
+msgstr "σημείωση προς τον πελάτη"
+
+#: includes/class-my-sms-wc-customer-messages.php:254
+msgid "No valid Greek mobile number (69XXXXXXXX) on this account."
+msgstr "Δεν υπάρχει έγκυρο ελληνικό κινητό (69XXXXXXXX) σε αυτόν τον λογαριασμό."
+
+#. translators: %s: current balance.
+#: includes/class-my-sms-wc-notices.php:143
+#, php-format
+msgid "Your my-sms.gr balance is low (%s). Top up to keep order notifications flowing."
+msgstr "Το υπόλοιπό σας στο my-sms.gr είναι χαμηλό (%s). Κάντε ανανέωση για να συνεχίσουν οι ειδοποιήσεις παραγγελιών."
+
+#: includes/class-my-sms-wc-notices.php:194
+msgid "Dismiss"
+msgstr "Απόρριψη"
+
+#. translators: %d: number of notices that are not shown.
+#: includes/class-my-sms-wc-notices.php:205
+#, php-format
+msgid "%d more notice. Dismiss the ones above to see it."
+msgid_plural "%d more notices. Dismiss the ones above to see them."
+msgstr[0] "%d ακόμη ειδοποίηση. Κλείστε τις παραπάνω για να τη δείτε."
+msgstr[1] "%d ακόμη ειδοποιήσεις. Κλείστε τις παραπάνω για να τις δείτε."
+
+#. translators: %s: order status name.
+#: includes/class-my-sms-wc-order-notifications.php:198
+#, php-format
+msgid "status \"%s\""
+msgstr "κατάσταση «%s»"
+
+#. translators: 1: channel name, 2: label, 3: phone number, 4: message id.
+#: includes/class-my-sms-wc-order-notifications.php:246
+#, php-format
+msgid "%1$s sent for %2$s to %3$s (message ID: %4$s)."
+msgstr "%1$s εστάλη για %2$s προς %3$s (ID μηνύματος: %4$s)."
+
+#. translators: 1: label, 2: reason.
+#: includes/class-my-sms-wc-order-notifications.php:258
+#, php-format
+msgid "Message for %1$s was not sent: %2$s"
+msgstr "Το μήνυμα για %1$s δεν στάλθηκε: %2$s"
+
+#. translators: %s: label.
+#: includes/class-my-sms-wc-order-notifications.php:265
+#, php-format
+msgid "Message for %s was not sent again: the same text went to this number within the last hour."
+msgstr "Το μήνυμα για %s δεν στάλθηκε ξανά: το ίδιο κείμενο πήγε στον αριθμό αυτόν την τελευταία ώρα."
+
+#. translators: 1: label, 2: error message, 3: seconds until retry.
+#: includes/class-my-sms-wc-order-notifications.php:275
+#, php-format
+msgid "Message for %1$s failed (%2$s). Retrying in about %3$d seconds."
+msgstr "Το μήνυμα για %1$s απέτυχε (%2$s). Νέα προσπάθεια σε περίπου %3$d δευτερόλεπτα."
+
+#. translators: 1: label, 2: error message.
+#: includes/class-my-sms-wc-order-notifications.php:283
+#, php-format
+msgid "Message for %1$s failed: %2$s"
+msgstr "Το μήνυμα για %1$s απέτυχε: %2$s"
+
+#: includes/class-my-sms-wc-order-notifications.php:307
+msgid "A message was not sent because your balance is insufficient."
+msgstr "Ένα μήνυμα δεν στάλθηκε επειδή το υπόλοιπό σας δεν επαρκεί."
+
+#: includes/class-my-sms-wc-order-notifications.php:310
+msgid "The API token was rejected. Check the connection settings."
+msgstr "Το API token απορρίφθηκε. Ελέγξτε τις ρυθμίσεις σύνδεσης."
+
+#: includes/class-my-sms-wc-order-notifications.php:313
+msgid "The selected sender name is not valid any more. Choose another one in the connection settings."
+msgstr "Το όνομα αποστολέα που επιλέξατε δεν είναι πλέον έγκυρο. Επιλέξτε άλλο στις ρυθμίσεις σύνδεσης."
+
+#: includes/class-my-sms-wc-order-notifications.php:326
+msgid "Viber message"
+msgstr "Μήνυμα Viber"
+
+#: includes/class-my-sms-wc-order-notifications.php:328
+msgid "Viber message with SMS fallback"
+msgstr "Μήνυμα Viber με εφεδρικό SMS"
+
+#: includes/class-my-sms-wc-plugin.php:146
+msgid "The database upgrade did not finish. The plugin will try again within the hour. If this notice stays, deactivate and activate the plugin or contact support."
+msgstr "Η αναβάθμιση της βάσης δεν ολοκληρώθηκε. Το πρόσθετο θα ξαναπροσπαθήσει μέσα στην ώρα. Αν η ειδοποίηση παραμένει, απενεργοποιήστε και ενεργοποιήστε ξανά το πρόσθετο ή επικοινωνήστε με την υποστήριξη."
+
+#: includes/class-my-sms-wc-plugin.php:322
+msgid "my-sms.gr – SMS & Viber Notifications for WooCommerce requires WooCommerce to be installed and active."
+msgstr "Το my-sms.gr – SMS & Viber Notifications for WooCommerce απαιτεί να είναι εγκατεστημένο και ενεργό το WooCommerce."
+
+#: includes/class-my-sms-wc-public-api.php:67
+msgid "The message request was rejected by a filter."
+msgstr "Το αίτημα αποστολής μηνύματος απορρίφθηκε από φίλτρο."
 
 #: includes/class-my-sms-wc-segments.php:39
 msgid "Bought a product"
@@ -1346,6 +1466,38 @@ msgstr "Επιλέξτε τουλάχιστον μία κατηγορία."
 msgid "Enter a number of days between 1 and 3650."
 msgstr "Εισαγάγετε αριθμό ημερών από 1 έως 3650."
 
+#: includes/class-my-sms-wc-sender.php:127
+msgid "No valid Greek mobile number (69XXXXXXXX) is available."
+msgstr "Δεν υπάρχει διαθέσιμο έγκυρο ελληνικό κινητό (69XXXXXXXX)."
+
+#. translators: %d: character limit for this kind of message.
+#: includes/class-my-sms-wc-sender.php:149
+#, php-format
+msgid "The message is longer than the %d character limit."
+msgstr "Το μήνυμα ξεπερνά το όριο των %d χαρακτήρων."
+
+#: includes/class-my-sms-wc-sender.php:166
+msgid "Probably already sent by an earlier attempt that timed out."
+msgstr "Πιθανότατα έχει ήδη σταλεί από προηγούμενη προσπάθεια που έληξε λόγω χρονικού ορίου."
+
+#. translators: %d: character limit.
+#: includes/class-my-sms-wc-settings.php:302
+#, php-format
+msgid "A Viber text is longer than %d characters. It was not saved; the previous text was kept."
+msgstr "Ένα κείμενο Viber είναι μεγαλύτερο από %d χαρακτήρες. Δεν αποθηκεύτηκε και κρατήθηκε το προηγούμενο κείμενο."
+
+#. translators: 1: language name or code, 2: character limit.
+#: includes/class-my-sms-wc-settings.php:308
+#, php-format
+msgid "The Viber text for %1$s is longer than %2$d characters. It was not saved; the previous text was kept."
+msgstr "Το κείμενο Viber για «%1$s» ξεπερνά τους %2$d χαρακτήρες. Δεν αποθηκεύτηκε και κρατήθηκε το προηγούμενο κείμενο."
+
+#. translators: %s: comma separated list of rejected numbers.
+#: includes/class-my-sms-wc-settings.php:447
+#, php-format
+msgid "These numbers are not valid Greek mobile numbers and were removed: %s"
+msgstr "Αυτοί οι αριθμοί δεν είναι έγκυρα ελληνικά κινητά και αφαιρέθηκαν: %s"
+
 #: includes/class-my-sms-wc-sync.php:335
 msgid "Synced to my-sms.gr"
 msgstr "Συγχρονίστηκε στο my-sms.gr"
@@ -1358,22 +1510,156 @@ msgstr "Εγγραφές συγχρονισμού στην ουρά"
 msgid "Abandoned cart since (UTC)"
 msgstr "Εγκαταλελειμμένο καλάθι από (UTC)"
 
-#: admin/class-my-sms-wc-sync-page.php:67
-msgid "no consent"
-msgstr "χωρίς συναίνεση"
+#: includes/class-my-sms-wc-template.php:53
+msgid "Billing first name"
+msgstr "Όνομα χρέωσης"
 
-#: admin/class-my-sms-wc-sync-page.php:68
-msgid "blocked number"
-msgstr "αποκλεισμένος αριθμός"
+#: includes/class-my-sms-wc-template.php:54
+msgid "Billing last name"
+msgstr "Επώνυμο χρέωσης"
 
-#. translators: %d: number of withdrawals.
-#: admin/class-my-sms-wc-sync-page.php:82
-#, php-format
-msgid "%d consent withdrawal could not be delivered to my-sms.gr yet. It keeps being retried (at most once a day). Check the API token and the connection."
-msgid_plural "%d consent withdrawals could not be delivered to my-sms.gr yet. They keep being retried (at most once a day). Check the API token and the connection."
-msgstr[0] "Μία ανάκληση συναίνεσης δεν έχει παραδοθεί ακόμα στο my-sms.gr. Επαναλαμβάνεται (το πολύ μία φορά την ημέρα). Ελέγξτε το API token και τη σύνδεση."
-msgstr[1] "%d ανακλήσεις συναίνεσης δεν έχουν παραδοθεί ακόμα στο my-sms.gr. Επαναλαμβάνονται (το πολύ μία φορά την ημέρα). Ελέγξτε το API token και τη σύνδεση."
+#: includes/class-my-sms-wc-template.php:55
+#: includes/class-my-sms-wc-template.php:129
+msgid "Billing full name"
+msgstr "Πλήρες όνομα χρέωσης"
 
-#: admin/class-my-sms-wc-sync-page.php:221
-msgid "Customers who tick the marketing consent box are sent to my-sms.gr as contacts, together with their consent. Withdrawals (My Account, a changed phone number, a deleted account) are sent too. Nothing else is sent while this is off, except withdrawals of consent for numbers that were already synced."
-msgstr "Οι πελάτες που τσεκάρουν το πλαίσιο συναίνεσης για διαφημιστικά μηνύματα στέλνονται στο my-sms.gr ως επαφές, μαζί με τη συναίνεσή τους. Στέλνονται και οι ανακλήσεις (Ο λογαριασμός μου, αλλαγή κινητού, διαγραφή λογαριασμού). Όσο είναι απενεργοποιημένο δεν στέλνεται τίποτα άλλο, εκτός από ανακλήσεις συναίνεσης για αριθμούς που έχουν ήδη συγχρονιστεί."
+#: includes/class-my-sms-wc-template.php:56
+#: includes/class-my-sms-wc-template.php:127
+msgid "Order number"
+msgstr "Αριθμός παραγγελίας"
+
+#: includes/class-my-sms-wc-template.php:57
+msgid "Order ID"
+msgstr "ID παραγγελίας"
+
+#: includes/class-my-sms-wc-template.php:58
+#: includes/class-my-sms-wc-template.php:128
+msgid "Order total"
+msgstr "Σύνολο παραγγελίας"
+
+#: includes/class-my-sms-wc-template.php:60
+msgid "Order date"
+msgstr "Ημερομηνία παραγγελίας"
+
+#: includes/class-my-sms-wc-template.php:61
+msgid "Ordered items"
+msgstr "Προϊόντα παραγγελίας"
+
+#: includes/class-my-sms-wc-template.php:62
+msgid "Payment method"
+msgstr "Τρόπος πληρωμής"
+
+#: includes/class-my-sms-wc-template.php:63
+msgid "Shipping method"
+msgstr "Τρόπος αποστολής"
+
+#: includes/class-my-sms-wc-template.php:64
+msgid "Tracking number"
+msgstr "Αριθμός αποστολής (tracking)"
+
+#: includes/class-my-sms-wc-template.php:65
+msgid "Tracking link"
+msgstr "Σύνδεσμος παρακολούθησης"
+
+#: includes/class-my-sms-wc-template.php:66
+#: includes/class-my-sms-wc-template.php:94
+#: includes/class-my-sms-wc-template.php:108
+#: includes/class-my-sms-wc-template.php:123
+#: includes/class-my-sms-wc-template.php:131
+msgid "Shop name"
+msgstr "Όνομα καταστήματος"
+
+#: includes/class-my-sms-wc-template.php:67
+#: includes/class-my-sms-wc-template.php:95
+msgid "Shop URL"
+msgstr "URL καταστήματος"
+
+#: includes/class-my-sms-wc-template.php:68
+msgid "Billing phone"
+msgstr "Τηλέφωνο χρέωσης"
+
+#: includes/class-my-sms-wc-template.php:69
+msgid "Order link"
+msgstr "Σύνδεσμος παραγγελίας"
+
+#: includes/class-my-sms-wc-template.php:80
+msgid "Note text"
+msgstr "Κείμενο σημείωσης"
+
+#: includes/class-my-sms-wc-template.php:92
+#: includes/class-my-sms-wc-template.php:106
+msgid "First name"
+msgstr "Όνομα"
+
+#: includes/class-my-sms-wc-template.php:93
+#: includes/class-my-sms-wc-template.php:107
+msgid "Last name"
+msgstr "Επώνυμο"
+
+#: includes/class-my-sms-wc-template.php:121
+msgid "Product name"
+msgstr "Όνομα προϊόντος"
+
+#: includes/class-my-sms-wc-template.php:122
+msgid "Stock quantity"
+msgstr "Ποσότητα αποθέματος"
+
+#: includes/class-my-sms-wc-template.php:253
+msgid "Hello {first_name}, we received your order #{order_number} ({order_total}) and it is being processed. {shop_name}"
+msgstr "Γεια σας {first_name}, η παραγγελία σας #{order_number} ({order_total}) παρελήφθη και βρίσκεται σε επεξεργασία. {shop_name}"
+
+#: includes/class-my-sms-wc-template.php:255
+msgid "Hello {first_name}, your order #{order_number} has been completed and shipped. Thank you! {shop_name}"
+msgstr "Γεια σας {first_name}, η παραγγελία σας #{order_number} ολοκληρώθηκε και αποστάλθηκε. Ευχαριστούμε! {shop_name}"
+
+#: includes/class-my-sms-wc-template.php:257
+msgid "Hello {first_name}, your order #{order_number} is on hold until we confirm your payment. {shop_name}"
+msgstr "Γεια σας {first_name}, η παραγγελία σας #{order_number} είναι σε αναμονή μέχρι να επιβεβαιωθεί η πληρωμή. {shop_name}"
+
+#: includes/class-my-sms-wc-template.php:259
+msgid "Hello {first_name}, your order #{order_number} is waiting for payment. {shop_name}"
+msgstr "Γεια σας {first_name}, η παραγγελία σας #{order_number} αναμένει πληρωμή. {shop_name}"
+
+#: includes/class-my-sms-wc-template.php:261
+msgid "Hello {first_name}, your order #{order_number} has been cancelled. {shop_name}"
+msgstr "Γεια σας {first_name}, η παραγγελία σας #{order_number} ακυρώθηκε. {shop_name}"
+
+#: includes/class-my-sms-wc-template.php:263
+msgid "Hello {first_name}, your order #{order_number} has been refunded. {shop_name}"
+msgstr "Γεια σας {first_name}, η παραγγελία σας #{order_number} επιστράφηκε. {shop_name}"
+
+#: includes/class-my-sms-wc-template.php:265
+msgid "Hello {first_name}, the payment for your order #{order_number} failed. Please try again. {shop_name}"
+msgstr "Γεια σας {first_name}, η πληρωμή της παραγγελίας σας #{order_number} απέτυχε. Παρακαλούμε δοκιμάστε ξανά. {shop_name}"
+
+#: includes/class-my-sms-wc-template.php:267
+msgid "Hello {first_name}, the status of your order #{order_number} is now: {order_status}. {shop_name}"
+msgstr "Γεια σας {first_name}, η κατάσταση της παραγγελίας σας #{order_number} είναι τώρα: {order_status}. {shop_name}"
+
+#: includes/class-my-sms-wc-template.php:279
+msgid "Hello {first_name}, welcome to {shop_name}! Your account has been created. {shop_url}"
+msgstr "Γεια σας {first_name}, καλώς ήρθατε στο {shop_name}! Ο λογαριασμός σας δημιουργήθηκε. {shop_url}"
+
+#: includes/class-my-sms-wc-template.php:281
+msgid "Hello {first_name}, new update on your order #{order_number}: {note} {shop_name}"
+msgstr "Γεια σας {first_name}, νέα ενημέρωση για την παραγγελία σας #{order_number}: {note} {shop_name}"
+
+#: includes/class-my-sms-wc-template.php:293
+msgid "Order #{order_number} ({order_total}) by {full_name} was cancelled. {shop_name}"
+msgstr "Η παραγγελία #{order_number} ({order_total}) του/της {full_name} ακυρώθηκε. {shop_name}"
+
+#: includes/class-my-sms-wc-template.php:295
+msgid "Low stock: {product_name} has {stock_quantity} left. {shop_name}"
+msgstr "Χαμηλό απόθεμα: το προϊόν {product_name} έχει απομείνει {stock_quantity}. {shop_name}"
+
+#: includes/class-my-sms-wc-template.php:297
+msgid "Out of stock: {product_name}. {shop_name}"
+msgstr "Εξαντλήθηκε το προϊόν: {product_name}. {shop_name}"
+
+#: includes/class-my-sms-wc-template.php:299
+msgid "New order #{order_number} ({order_total}) by {full_name}. {shop_name}"
+msgstr "Νέα παραγγελία #{order_number} ({order_total}) από {full_name}. {shop_name}"
+
+#: includes/my-sms-wc-functions.php:24
+msgid "The my-sms.gr plugin is not loaded yet or WooCommerce is not active."
+msgstr "Το πρόσθετο my-sms.gr δεν έχει φορτωθεί ακόμη ή το WooCommerce δεν είναι ενεργό."

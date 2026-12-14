@@ -234,17 +234,23 @@ class My_SMS_WC_Campaigns {
 	 *
 	 * @param int                 $id      Campaign id, 0 to create.
 	 * @param string              $name    Name.
-	 * @param string              $message Message template.
+	 * @param string              $message Message template (SMS text).
 	 * @param array<string,mixed> $filters Filters.
+	 * @param string|null         $viber   Viber text, null to keep the saved one.
 	 * @return int Campaign id.
 	 */
-	public static function save( $id, $name, $message, array $filters ) {
+	public static function save( $id, $name, $message, array $filters, $viber = null ) {
 		global $wpdb;
 		$data = array(
 			'name'    => $name,
 			'message' => $message,
 			'filters' => wp_json_encode( $filters ),
 		);
+		if ( null !== $viber ) {
+			$data['viber_message'] = $viber;
+		} elseif ( $id <= 0 ) {
+			$data['viber_message'] = '';
+		}
 		if ( $id > 0 ) {
 			$wpdb->update( self::table(), $data, array( 'id' => $id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- Plugin owned table.
 			return $id;
@@ -254,6 +260,17 @@ class My_SMS_WC_Campaigns {
 		$data['created_at'] = gmdate( 'Y-m-d H:i:s' );
 		$wpdb->insert( self::table(), $data ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- Plugin owned table.
 		return (int) $wpdb->insert_id;
+	}
+
+	/**
+	 * Give every campaign a Viber text equal to its SMS text (idempotent).
+	 *
+	 * @return bool False when the query failed.
+	 */
+	public static function migrate_viber_texts() {
+		global $wpdb;
+		$done = $wpdb->query( $wpdb->prepare( 'UPDATE %i SET viber_message = message WHERE viber_message = %s', self::table(), '' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- Plugin owned table.
+		return false !== $done;
 	}
 
 	/**
@@ -298,7 +315,8 @@ class My_SMS_WC_Campaigns {
 		if ( 'yes' !== $client->supports_marketing( true ) ) {
 			return __( 'Your my-sms.gr account does not support marketing messages yet, so campaigns are disabled.', 'my-sms-gr' );
 		}
-		if ( '' === trim( $campaign['message'] ) || mb_strlen( $campaign['message'] ) > My_SMS_WC_Counter::max_length( true ) ) {
+		$viber = isset( $campaign['viber_message'] ) ? (string) $campaign['viber_message'] : '';
+		if ( '' === trim( $campaign['message'] ) || mb_strlen( $campaign['message'] ) > My_SMS_WC_Counter::max_length( true ) || mb_strlen( $viber ) > My_SMS_WC_Counter::max_length( true ) ) {
 			return __( 'The message is empty or too long.', 'my-sms-gr' );
 		}
 		self::set(
@@ -521,20 +539,20 @@ class My_SMS_WC_Campaigns {
 				continue;
 			}
 
-			$text   = My_SMS_WC_Template::render(
-				$campaign['message'],
-				array(
-					'first_name' => $row['first_name'],
-					'last_name'  => $row['last_name'],
-					'shop_name'  => $shop,
-				)
+			$vars   = array(
+				'first_name' => $row['first_name'],
+				'last_name'  => $row['last_name'],
+				'shop_name'  => $shop,
 			);
+			$text   = My_SMS_WC_Template::render( $campaign['message'], $vars );
+			$viber  = My_SMS_WC_Template::render( isset( $campaign['viber_message'] ) ? (string) $campaign['viber_message'] : '', $vars );
 			$result = $sender->send(
 				$row['phone'],
 				$text,
 				array(
-					'marketing' => true,
-					'attempt'   => (int) $row['attempts'] + 1,
+					'marketing'  => true,
+					'attempt'    => (int) $row['attempts'] + 1,
+					'viber_text' => $viber,
 				)
 			);
 

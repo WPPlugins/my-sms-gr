@@ -7,7 +7,7 @@ Requires PHP: 7.4
 Requires Plugins: woocommerce
 WC requires at least: 8.9
 WC tested up to: 11.3
-Stable tag: 1.2.0
+Stable tag: 1.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -26,6 +26,7 @@ This plugin is not affiliated with, endorsed by or sponsored by Viber or Rakuten
 * Customer notifications for every order status, including custom statuses, with a message template per status and variables such as `{first_name}`, `{order_number}`, `{order_total}`, `{tracking_number}`.
 * Channels: SMS, Viber, or Viber with automatic SMS fallback.
 * Admin notifications to one or more mobile numbers for new orders, cancelled orders, and low or out-of-stock products.
+* Bulk action on the orders list: send one transactional message to the customers of the selected orders (up to 1000 per run), with preview, background sending and a results screen.
 * Send a single message from the order edit screen. Every message is recorded as a private order note.
 * Marketing campaigns to customers who ticked an opt-in box at checkout (classic checkout and the Checkout block) or in My Account. Filter by order dates, minimum spend, minimum number of orders and order statuses. Messages are sent in small background batches and always carry the unsubscribe link added by my-sms.gr.
 * Greek mobile numbers are normalised automatically (+30, 0030, spaces and dashes).
@@ -100,6 +101,10 @@ Your my-sms.gr account does not yet support marketing messages with an unsubscri
 
 Messages are charged by my-sms.gr according to your account's prices. The plugin itself is free. You get a notice when the balance is low or a message fails because of insufficient balance.
 
+= Can I message several customers about their orders at once? =
+
+Yes. On the orders list choose the bulk action "Send my-sms.gr message", write the text (order variables are replaced for every order), review the preview and send. It is meant for order related information such as a delay, not for promotions, and it does not check marketing consent or add an unsubscribe link. Landlines, invalid numbers and repeated numbers are skipped, and each order gets a note. At most 1000 orders per run; above 50 recipients you confirm the estimated number of messages. Use Campaigns for promotions.
+
 = Can other plugins send messages? =
 
 Yes. Call `my_sms_send( $to, $message, $args )` (returns an array on success or a WP_Error) or `do_action( 'my_sms_send', $to, $message, $args )`. It sends transactional messages with your configured token, sender name and channel and never sends marketing messages. The arguments, error codes and the `my_sms_pre_send` and `my_sms_sent` filters are documented in the code comments of `includes/my-sms-wc-functions.php`.
@@ -150,6 +155,16 @@ Nothing, unless you tick "Delete all plugin data" on the Connection tab first. O
 
 == Changelog ==
 
+= 1.3.0 =
+* Added: bulk action "Send my-sms.gr message" on the orders list (classic and HPOS). Write one transactional message with order variables, check a preview (recipients, skipped orders, example, estimated messages) and send it in the background to the customers of up to 1000 selected orders. Each order gets a note; a results screen shows sent, skipped and failed. Not for promotions: no consent check and no unsubscribe link, use Campaigns for those.
+* Added: separate Viber and SMS texts for every message sent through the selected channel (order statuses, order notes, welcome message, admin alerts and campaigns). Viber or Viber with SMS fallback shows a Viber field (up to 1000 characters) and an SMS field, each with its own character counter; SMS only and Viber only show one field. If a Viber text is left empty on the Viber channel, the SMS text is sent instead.
+* Added: on upgrade the Viber text starts as a copy of your current SMS text (including translations and campaigns), so nothing you send changes.
+* Changed: a Viber-only campaign also stores its text in the campaign message, so the campaign keeps a text if you switch it back to SMS.
+* Fixed: any 2xx response from the my-sms.gr API with an empty or known status now counts as sent, instead of being reported as a failure.
+* Fixed: if the upgrade of the Viber texts fails, it is retried at most once an hour and an admin notice is shown, instead of running on every request.
+* Fixed: the "message too long" error of campaigns shows the real limit (970 characters, because the unsubscribe link uses about 30).
+* Fixed: when a Viber translation is over the limit, the notice names the language.
+
 = 1.2.0 =
 * Added: contact sync with consent. Customers who opt in to SMS/Viber marketing (checkout, registration or My Account) are sent to your my-sms.gr contacts together with their consent; unticking the box in My Account withdraws it. Off until you enable it in the new "Contacts & Segments" tab.
 * Added: initial sync of existing customers who already gave consent, with the original consent date.
@@ -177,6 +192,9 @@ Nothing, unless you tick "Delete all plugin data" on the Connection tab first. O
 * Ready tracking links for ACS, ELTA Courier, Speedex and Geniki Taxydromiki, or your own URL.
 
 == Upgrade Notice ==
+
+= 1.3.0 =
+Separate Viber and SMS texts for every message and a new bulk action to message the customers of selected orders. Your existing texts are copied, so nothing you send changes.
 
 = 1.2.0 =
 Contact sync with consent and customer segments (bought product or category, inactive customers, abandoned carts) for campaigns. Off until you enable it.

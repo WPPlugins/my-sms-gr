@@ -68,6 +68,10 @@ class My_SMS_WC_Campaigns_Page {
 		$id      = isset( $_POST['campaign_id'] ) ? absint( $_POST['campaign_id'] ) : 0;
 		$name    = isset( $_POST['name'] ) ? sanitize_text_field( wp_unslash( $_POST['name'] ) ) : '';
 		$message = isset( $_POST['message'] ) ? sanitize_textarea_field( wp_unslash( $_POST['message'] ) ) : '';
+		$viber   = isset( $_POST['viber_message'] ) ? sanitize_textarea_field( wp_unslash( $_POST['viber_message'] ) ) : null;
+		if ( ! My_SMS_WC_Settings::uses_sms() && '' === trim( $message ) && null !== $viber ) {
+			$message = $viber;
+		}
 		$filters = My_SMS_WC_Campaigns::sanitize_filters( isset( $_POST['filters'] ) && is_array( $_POST['filters'] ) ? wp_unslash( $_POST['filters'] ) : array() ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Every value is sanitised in sanitize_filters().
 
 		$existing = $id ? My_SMS_WC_Campaigns::get( $id ) : null;
@@ -83,8 +87,18 @@ class My_SMS_WC_Campaigns_Page {
 		} elseif ( '' === trim( $message ) ) {
 			$problem = __( 'Write the campaign message.', 'my-sms-gr' );
 		} elseif ( mb_strlen( $message ) > My_SMS_WC_Counter::max_length( true ) ) {
-			$problem = __( 'The message is too long. The unsubscribe link takes about 30 characters of the 1000 character limit.', 'my-sms-gr' );
-		} elseif ( My_SMS_WC_Template::unknown_variables( $message, array_keys( My_SMS_WC_Template::campaign_variables() ) ) ) {
+			$problem = sprintf(
+				/* translators: %d: maximum characters of a campaign text. */
+				__( 'The message is too long. A campaign text can have at most %d characters because the unsubscribe link takes about 30.', 'my-sms-gr' ),
+				My_SMS_WC_Counter::max_length( true )
+			);
+		} elseif ( null !== $viber && mb_strlen( $viber ) > My_SMS_WC_Counter::max_length( true ) ) {
+			$problem = sprintf(
+				/* translators: %d: maximum characters of a campaign text. */
+				__( 'The Viber text is too long. A campaign text can have at most %d characters because the unsubscribe link takes about 30.', 'my-sms-gr' ),
+				My_SMS_WC_Counter::max_length( true )
+			);
+		} elseif ( My_SMS_WC_Template::unknown_variables( $message, array_keys( My_SMS_WC_Template::campaign_variables() ) ) || ( null !== $viber && My_SMS_WC_Template::unknown_variables( $viber, array_keys( My_SMS_WC_Template::campaign_variables() ) ) ) ) {
 			$problem = __( 'The message uses variables that are not available in campaigns. Use only {first_name}, {last_name} and {shop_name}.', 'my-sms-gr' );
 		}
 		if ( '' !== $problem ) {
@@ -104,7 +118,7 @@ class My_SMS_WC_Campaigns_Page {
 			exit;
 		}
 
-		$id = My_SMS_WC_Campaigns::save( $id, $name, $message, $filters );
+		$id = My_SMS_WC_Campaigns::save( $id, $name, $message, $filters, $viber );
 		self::flash( 'success', __( 'Campaign saved. Review it and press Start when you are ready.', 'my-sms-gr' ) );
 		wp_safe_redirect(
 			My_SMS_WC_Admin::url(
@@ -380,6 +394,7 @@ class My_SMS_WC_Campaigns_Page {
 		$filters = $campaign ? $campaign['filters'] : My_SMS_WC_Campaigns::default_filters();
 		$name    = $campaign ? $campaign['name'] : '';
 		$message = $campaign ? $campaign['message'] : '';
+		$viber   = $campaign && '' !== trim( (string) $campaign['viber_message'] ) ? (string) $campaign['viber_message'] : $message;
 		?>
 		<h2><?php echo esc_html( $campaign ? __( 'Edit campaign', 'my-sms-gr' ) : __( 'New campaign', 'my-sms-gr' ) ); ?></h2>
 		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" class="my-sms-wc-filters">
@@ -394,8 +409,24 @@ class My_SMS_WC_Campaigns_Page {
 				<tr>
 					<th scope="row"><label for="my-sms-wc-campaign-message"><?php esc_html_e( 'Message', 'my-sms-gr' ); ?></label></th>
 					<td>
-						<textarea id="my-sms-wc-campaign-message" class="large-text my-sms-wc-message" rows="4" name="message" data-counter="1" data-marketing="1" required><?php echo esc_textarea( $message ); ?></textarea>
-						<span class="my-sms-wc-counter" aria-live="polite"></span>
+						<?php if ( My_SMS_WC_Settings::uses_viber() ) : ?>
+							<p class="my-sms-wc-field my-sms-wc-field-viber">
+								<?php if ( My_SMS_WC_Settings::uses_sms() ) : ?>
+									<label for="my-sms-wc-campaign-viber" class="my-sms-wc-field-label"><?php esc_html_e( 'Viber text', 'my-sms-gr' ); ?></label>
+								<?php endif; ?>
+								<textarea id="my-sms-wc-campaign-viber" class="large-text my-sms-wc-message" rows="4" name="viber_message" data-counter="1" data-channel="viber" data-marketing="1" required><?php echo esc_textarea( $viber ); ?></textarea>
+								<span class="my-sms-wc-counter" aria-live="polite"></span>
+							</p>
+						<?php endif; ?>
+						<?php if ( My_SMS_WC_Settings::uses_sms() ) : ?>
+							<p class="my-sms-wc-field my-sms-wc-field-sms">
+								<?php if ( My_SMS_WC_Settings::uses_viber() ) : ?>
+									<label for="my-sms-wc-campaign-message" class="my-sms-wc-field-label"><?php esc_html_e( 'SMS text', 'my-sms-gr' ); ?></label>
+								<?php endif; ?>
+								<textarea id="my-sms-wc-campaign-message" class="large-text my-sms-wc-message" rows="4" name="message" data-counter="1" data-channel="sms" data-marketing="1" required><?php echo esc_textarea( $message ); ?></textarea>
+								<span class="my-sms-wc-counter" aria-live="polite"></span>
+							</p>
+						<?php endif; ?>
 						<?php My_SMS_WC_Admin::chips( My_SMS_WC_Template::campaign_variables() ); ?>
 						<p class="description"><?php esc_html_e( 'The unsubscribe link is added automatically at the end and uses about 30 characters.', 'my-sms-gr' ); ?></p>
 					</td>
@@ -473,7 +504,16 @@ class My_SMS_WC_Campaigns_Page {
 				&mdash; <?php echo esc_html( $campaign['last_error'] ); ?>
 			<?php endif; ?>
 		</p>
-		<blockquote><?php echo nl2br( esc_html( $campaign['message'] ) ); ?></blockquote>
+		<?php if ( My_SMS_WC_Settings::uses_viber() && '' !== trim( (string) $campaign['viber_message'] ) && ( ! My_SMS_WC_Settings::uses_sms() || $campaign['viber_message'] !== $campaign['message'] ) ) : ?>
+			<p><strong><?php esc_html_e( 'Viber text', 'my-sms-gr' ); ?></strong></p>
+			<blockquote><?php echo nl2br( esc_html( $campaign['viber_message'] ) ); ?></blockquote>
+			<?php if ( My_SMS_WC_Settings::uses_sms() ) : ?>
+				<p><strong><?php esc_html_e( 'SMS text', 'my-sms-gr' ); ?></strong></p>
+			<?php endif; ?>
+		<?php endif; ?>
+		<?php if ( My_SMS_WC_Settings::uses_sms() || '' === trim( (string) $campaign['viber_message'] ) ) : ?>
+			<blockquote><?php echo nl2br( esc_html( $campaign['message'] ) ); ?></blockquote>
+		<?php endif; ?>
 		<p class="description">
 			<?php
 			echo esc_html(

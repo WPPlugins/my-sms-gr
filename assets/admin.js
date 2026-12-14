@@ -50,9 +50,10 @@
 
 	function updateCounter( $field ) {
 		var marketing = 1 === parseInt( $field.attr( 'data-marketing' ), 10 );
-		var res = analyze( $field.val(), cfg.channel, marketing );
-		var label = res.length + ' ' + i18n.characters;
-		if ( 'viber' !== cfg.channel ) {
+		var channel = $field.attr( 'data-channel' ) || cfg.channel;
+		var res = analyze( $field.val(), channel, marketing );
+		var label = 'viber' === channel ? res.length + '/' + cfg.maxLength + ' ' + i18n.characters : res.length + ' ' + i18n.characters;
+		if ( 'viber' !== channel ) {
 			label += ' / ' + res.segments + ' ' + ( 1 === res.segments ? i18n.smsOne : i18n.sms ) + ( res.ucs2 ? ' (' + i18n.ucs2 + ')' : '' );
 		}
 		var $counter = $field.nextAll( '.my-sms-wc-counter' ).first();
@@ -75,6 +76,10 @@
 		$( document ).on( 'click', '.my-sms-wc-chip', function () {
 			var $chips = $( this ).closest( '.my-sms-wc-chips' );
 			var $target = $chips.prevAll( 'textarea[data-counter]' ).first();
+			var $set = $chips.prevAll( '.my-sms-wc-msgset' ).first();
+			if ( $set.length ) {
+				$target = $last && $set.find( $last ).length ? $last : $set.find( 'textarea[data-counter]' ).first();
+			}
 			if ( ! $target.length && $last ) {
 				$target = $last;
 			}
@@ -214,9 +219,10 @@
 		if ( $progress.length && 'yes' === $progress.attr( 'data-live' ) ) {
 			var poll = function () {
 				$.post( cfg.ajaxUrl, {
-					action: 'my_sms_wc_campaign_progress',
-					nonce: cfg.campaignNonce,
-					campaign_id: $progress.attr( 'data-campaign' )
+					action: $progress.attr( 'data-action' ) || 'my_sms_wc_campaign_progress',
+					nonce: cfg[ $progress.attr( 'data-nonce' ) || 'campaignNonce' ],
+					campaign_id: $progress.attr( 'data-campaign' ),
+					run_id: $progress.attr( 'data-run' )
 				} ).done( function ( response ) {
 					if ( ! response || ! response.success ) {
 						return;

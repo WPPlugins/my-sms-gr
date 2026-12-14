@@ -12,7 +12,8 @@ defined( 'ABSPATH' ) || exit;
  */
 class My_SMS_WC_Plugin {
 
-	const DISMISSED_META = 'my_sms_wc_dismissed_wc_missing';
+	const DISMISSED_META          = 'my_sms_wc_dismissed_wc_missing';
+	const UPGRADE_RETRY_TRANSIENT = 'my_sms_wc_upgrade_retry';
 
 	/**
 	 * Boot the plugin.
@@ -44,6 +45,7 @@ class My_SMS_WC_Plugin {
 		My_SMS_WC_Abandoned_Cart::init();
 		My_SMS_WC_Account_Consent::init();
 		My_SMS_WC_Campaigns::init();
+		My_SMS_WC_Bulk::init();
 
 		if ( is_admin() ) {
 			My_SMS_WC_Admin::init();
@@ -84,10 +86,12 @@ class My_SMS_WC_Plugin {
 			'includes/class-my-sms-wc-segment-runner.php',
 			'includes/class-my-sms-wc-account-consent.php',
 			'includes/class-my-sms-wc-campaigns.php',
+			'includes/class-my-sms-wc-bulk.php',
 			'admin/class-my-sms-wc-admin.php',
 			'admin/class-my-sms-wc-settings-page.php',
 			'admin/class-my-sms-wc-order-metabox.php',
 			'admin/class-my-sms-wc-campaigns-page.php',
+			'admin/class-my-sms-wc-bulk-page.php',
 			'admin/class-my-sms-wc-sync-page.php',
 		);
 
@@ -104,19 +108,42 @@ class My_SMS_WC_Plugin {
 	public static function activate() {
 		self::load_files();
 		self::create_tables();
+		self::migrate_viber_texts();
 		update_option( 'my_sms_wc_db_version', MY_SMS_WC_DB_VERSION, false );
+	}
+
+	/**
+	 * Copy the SMS texts into the new Viber texts (idempotent).
+	 *
+	 * @return bool True when every copy succeeded.
+	 */
+	public static function migrate_viber_texts() {
+		$options   = My_SMS_WC_Settings::migrate_viber_texts();
+		$campaigns = My_SMS_WC_Campaigns::migrate_viber_texts();
+		return $options && $campaigns;
 	}
 
 	/**
 	 * Run database upgrades when the stored version is outdated.
 	 *
+	 * A failed upgrade is retried at most once an hour and shows an admin notice.
+	 *
 	 * @return void
 	 */
 	public static function maybe_upgrade() {
-		if ( get_option( 'my_sms_wc_db_version' ) !== MY_SMS_WC_DB_VERSION ) {
-			self::create_tables();
-			update_option( 'my_sms_wc_db_version', MY_SMS_WC_DB_VERSION, false );
+		if ( get_option( 'my_sms_wc_db_version' ) === MY_SMS_WC_DB_VERSION || get_transient( self::UPGRADE_RETRY_TRANSIENT ) ) {
+			return;
 		}
+
+		self::create_tables();
+		if ( self::migrate_viber_texts() ) {
+			update_option( 'my_sms_wc_db_version', MY_SMS_WC_DB_VERSION, false );
+			My_SMS_WC_Notices::remove( 'upgrade_failed' );
+			return;
+		}
+
+		set_transient( self::UPGRADE_RETRY_TRANSIENT, 1, HOUR_IN_SECONDS );
+		My_SMS_WC_Notices::add( 'upgrade_failed', __( 'The database upgrade did not finish. The plugin will try again within the hour. If this notice stays, deactivate and activate the plugin or contact support.', 'my-sms-gr' ) );
 	}
 
 	/**
@@ -134,6 +161,7 @@ class My_SMS_WC_Plugin {
 		$camps   = My_SMS_WC_Campaigns::table();
 		$recips  = My_SMS_WC_Campaigns::recipients_table();
 		$suppr   = My_SMS_WC_Suppression::table();
+		$bulk    = My_SMS_WC_Bulk::table();
 
 		$outbox = My_SMS_WC_Outbox::table();
 		$aband  = My_SMS_WC_Abandoned_Cart::table();
@@ -165,6 +193,31 @@ class My_SMS_WC_Plugin {
   since datetime NOT NULL,
   added_at datetime NOT NULL,
   PRIMARY KEY  (phone)
+) {$charset};"
+		);
+
+		dbDelta(
+			"CREATE TABLE {$bulk} (
+  id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  user_id bigint(20) unsigned NOT NULL DEFAULT 0,
+  status varchar(20) NOT NULL DEFAULT 'draft',
+  message text NOT NULL,
+  viber_message text NOT NULL,
+  items longtext NOT NULL,
+  summary longtext NOT NULL,
+  total int(10) unsigned NOT NULL DEFAULT 0,
+  sent int(10) unsigned NOT NULL DEFAULT 0,
+  skipped int(10) unsigned NOT NULL DEFAULT 0,
+  failed int(10) unsigned NOT NULL DEFAULT 0,
+  last_error varchar(250) NOT NULL DEFAULT '',
+  locked_until datetime NOT NULL DEFAULT '1970-01-01 00:00:00',
+  rate_limited_since datetime DEFAULT NULL,
+  created_at datetime NOT NULL,
+  updated_at datetime NOT NULL,
+  started_at datetime DEFAULT NULL,
+  finished_at datetime DEFAULT NULL,
+  PRIMARY KEY  (id),
+  KEY updated_at (updated_at)
 ) {$charset};"
 		);
 
@@ -202,6 +255,7 @@ class My_SMS_WC_Plugin {
   id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
   name varchar(190) NOT NULL DEFAULT '',
   message text NOT NULL,
+  viber_message text NOT NULL,
   filters longtext NOT NULL,
   status varchar(20) NOT NULL DEFAULT 'draft',
   last_error varchar(255) NOT NULL DEFAULT '',
@@ -236,6 +290,8 @@ class My_SMS_WC_Plugin {
   KEY campaign_status (campaign_id,status)
 ) {$charset};"
 		);
+
+		My_SMS_WC_Bulk::backfill_updated_at();
 	}
 
 	/**

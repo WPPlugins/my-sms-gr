@@ -3,7 +3,7 @@
  * Plugin Name:       my-sms.gr – SMS & Viber Notifications for WooCommerce
  * Plugin URI:        https://my-sms.gr/
  * Description:       Send SMS and Viber messages to WooCommerce customers and run consent-based marketing campaigns through my-sms.gr.
- * Version:           1.2.0
+ * Version:           1.3.0
  * Requires at least: 6.4
  * Requires PHP:      7.4
  * Requires Plugins:  woocommerce
@@ -26,8 +26,8 @@ if ( defined( 'MY_SMS_WC_VERSION' ) ) {
 	return;
 }
 
-define( 'MY_SMS_WC_VERSION', '1.2.0' );
-define( 'MY_SMS_WC_DB_VERSION', '3' );
+define( 'MY_SMS_WC_VERSION', '1.3.0' );
+define( 'MY_SMS_WC_DB_VERSION', '6' );
 define( 'MY_SMS_WC_FILE', __FILE__ );
 define( 'MY_SMS_WC_DIR', plugin_dir_path( __FILE__ ) );
 define( 'MY_SMS_WC_URL', plugin_dir_url( __FILE__ ) );

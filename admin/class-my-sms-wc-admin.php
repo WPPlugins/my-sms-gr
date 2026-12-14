@@ -35,6 +35,7 @@ class My_SMS_WC_Admin {
 		My_SMS_WC_Settings_Page::init();
 		My_SMS_WC_Campaigns_Page::init();
 		My_SMS_WC_Sync_Page::init();
+		My_SMS_WC_Bulk_Page::init();
 	}
 
 	/**
@@ -170,7 +171,7 @@ class My_SMS_WC_Admin {
 	public static function enqueue_assets( $hook ) {
 		$screen    = get_current_screen();
 		$order_id  = function_exists( 'wc_get_page_screen_id' ) ? wc_get_page_screen_id( 'shop-order' ) : 'shop_order';
-		$is_plugin = self::$hook_suffix === $hook;
+		$is_plugin = self::$hook_suffix === $hook || My_SMS_WC_Bulk_Page::is_hook( $hook );
 		$is_order  = $screen && $screen->id === $order_id;
 		if ( ! $is_plugin && ! $is_order ) {
 			return;
@@ -185,6 +186,7 @@ class My_SMS_WC_Admin {
 				'ajaxUrl'        => admin_url( 'admin-ajax.php' ),
 				'sendNonce'      => wp_create_nonce( 'my_sms_wc_send_order' ),
 				'campaignNonce'  => wp_create_nonce( 'my_sms_wc_campaign_ajax' ),
+				'bulkNonce'      => wp_create_nonce( 'my_sms_wc_bulk_ajax' ),
 				'trackingNonce'  => wp_create_nonce( 'my_sms_wc_tracking_meta_keys' ),
 				'trackingSample' => '1234567890',
 				'channel'        => (string) My_SMS_WC_Settings::get( 'channel', 'sms' ),

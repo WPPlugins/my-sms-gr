@@ -289,15 +289,15 @@ class My_SMS_WC_API_Client {
 		);
 		$id   = isset( $data['message_id'] ) ? (string) $data['message_id'] : '';
 
-		if ( 200 === $http ) {
+		if ( $http >= 200 && $http < 300 ) {
 			$status = isset( $data['status'] ) ? (string) $data['status'] : '';
 			if ( 'blacklisted' === $status ) {
 				return My_SMS_WC_Result::make( My_SMS_WC_Result::SKIPPED, 'blacklisted', __( 'The number is on the blacklist (unsubscribed); not sent and not charged.', 'my-sms-gr' ), array_merge( $base, array( 'message_id' => $id ) ) );
 			}
-			if ( 'success' === $status ) {
-				return My_SMS_WC_Result::make( My_SMS_WC_Result::SENT, 'ok', $text, array_merge( $base, array( 'message_id' => $id ) ) );
+			if ( ! in_array( $status, array( '', 'success', 'pending', 'verified' ), true ) ) {
+				return My_SMS_WC_Result::make( My_SMS_WC_Result::FAILED, 'unexpected_status', '' !== $text ? $text : $status, $base );
 			}
-			return My_SMS_WC_Result::make( My_SMS_WC_Result::FAILED, 'unexpected_status', '' !== $text ? $text : $status, $base );
+			return My_SMS_WC_Result::make( My_SMS_WC_Result::SENT, 'ok', $text, array_merge( $base, array( 'message_id' => $id ) ) );
 		}
 
 		switch ( $http ) {

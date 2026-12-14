@@ -57,30 +57,31 @@ class My_SMS_WC_Customer_Messages {
 	 *
 	 * @param string $event    Event key.
 	 * @param string $language Language code, empty for the main message.
-	 * @return array{enabled:bool,message:string,translations:array<string,string>}
+	 * @return array{enabled:bool,message:string,viber_message:string,translations:array<string,string>,viber_translations:array<string,string>}
 	 */
 	public static function config( $event, $language = '' ) {
 		$saved = get_option( My_SMS_WC_Settings::OPTION_EVENTS, array() );
 		$row   = is_array( $saved ) && isset( $saved[ $event ] ) && is_array( $saved[ $event ] ) ? $saved[ $event ] : array();
 
-		$translations = array();
-		if ( isset( $row['translations'] ) && is_array( $row['translations'] ) ) {
-			foreach ( $row['translations'] as $code => $text ) {
-				if ( is_scalar( $text ) && '' !== trim( (string) $text ) ) {
-					$translations[ (string) $code ] = (string) $text;
-				}
-			}
-		}
+		$translations       = My_SMS_WC_Order_Notifications::clean_translations( isset( $row['translations'] ) ? $row['translations'] : array() );
+		$viber_translations = My_SMS_WC_Order_Notifications::clean_translations( isset( $row['viber_translations'] ) ? $row['viber_translations'] : array() );
 
-		$message = isset( $row['message'] ) && is_scalar( $row['message'] ) && '' !== trim( (string) $row['message'] ) ? (string) $row['message'] : My_SMS_WC_Template::default_customer_event_message( $event );
+		$default       = My_SMS_WC_Template::default_customer_event_message( $event );
+		$message       = isset( $row['message'] ) && is_scalar( $row['message'] ) && '' !== trim( (string) $row['message'] ) ? (string) $row['message'] : $default;
+		$viber_message = isset( $row['viber_message'] ) && is_scalar( $row['viber_message'] ) && '' !== trim( (string) $row['viber_message'] ) ? (string) $row['viber_message'] : $default;
 		if ( '' !== $language && isset( $translations[ $language ] ) ) {
 			$message = $translations[ $language ];
 		}
+		if ( '' !== $language && isset( $viber_translations[ $language ] ) ) {
+			$viber_message = $viber_translations[ $language ];
+		}
 
 		return array(
-			'enabled'      => ! empty( $row['enabled'] ),
-			'message'      => $message,
-			'translations' => $translations,
+			'enabled'            => ! empty( $row['enabled'] ),
+			'message'            => $message,
+			'viber_message'      => $viber_message,
+			'translations'       => $translations,
+			'viber_translations' => $viber_translations,
 		);
 	}
 
@@ -172,13 +173,15 @@ class My_SMS_WC_Customer_Messages {
 		$vars         = My_SMS_WC_Template::order_vars( $order );
 		$vars['note'] = $note;
 		$text         = My_SMS_WC_Template::render( $config['message'], $vars );
+		$viber        = My_SMS_WC_Template::render( $config['viber_message'], $vars );
 
 		$result = My_SMS_WC_Order_Notifications::deliver(
 			$order,
 			$text,
 			__( 'a note to the customer', 'my-sms-gr' ),
 			(int) $attempt,
-			array( self::HOOK_NOTE, array( (int) $order->get_id(), $note, (int) $attempt + 1 ) )
+			array( self::HOOK_NOTE, array( (int) $order->get_id(), $note, (int) $attempt + 1 ) ),
+			$viber
 		);
 		if ( $result->is_sent() || My_SMS_WC_Result::DUPLICATE === $result->outcome ) {
 			$sent = $order->get_meta( self::NOTE_META );
@@ -250,9 +253,18 @@ class My_SMS_WC_Customer_Messages {
 		if ( null === $phone ) {
 			$result = My_SMS_WC_Result::make( My_SMS_WC_Result::SKIPPED, 'invalid_phone', __( 'No valid Greek mobile number (69XXXXXXXX) on this account.', 'my-sms-gr' ) );
 		} else {
-			$text   = My_SMS_WC_Template::render( $config['message'], self::welcome_vars( $customer_id ) );
+			$vars   = self::welcome_vars( $customer_id );
+			$text   = My_SMS_WC_Template::render( $config['message'], $vars );
+			$viber  = My_SMS_WC_Template::render( $config['viber_message'], $vars );
 			$sender = new My_SMS_WC_Sender();
-			$result = $sender->send( $phone, $text, array( 'attempt' => (int) $attempt ) );
+			$result = $sender->send(
+				$phone,
+				$text,
+				array(
+					'attempt'    => (int) $attempt,
+					'viber_text' => $viber,
+				)
+			);
 		}
 
 		if ( $result->is_sent() ) {

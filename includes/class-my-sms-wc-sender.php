@@ -50,25 +50,27 @@ class My_SMS_WC_Sender {
 	/**
 	 * Build the request body.
 	 *
-	 * @param string $phone     Normalised mobile number.
-	 * @param string $text      Message text.
-	 * @param bool   $marketing Whether this is a marketing message.
+	 * @param string      $phone      Normalised mobile number.
+	 * @param string      $text       SMS text.
+	 * @param bool        $marketing  Whether this is a marketing message.
+	 * @param string|null $viber_text Viber text, null to reuse the SMS text.
 	 * @return array<string,mixed>
 	 */
-	public function build_payload( $phone, $text, $marketing = false ) {
+	public function build_payload( $phone, $text, $marketing = false, $viber_text = null ) {
 		$payload = array( 'mobile' => $phone );
+		$viber   = null === $viber_text ? $text : $viber_text;
 
 		if ( 'sms' === $this->channel ) {
 			$payload['gateway']  = 1;
 			$payload['sms_text'] = $text;
 		} elseif ( 'viber' === $this->channel ) {
 			$payload['gateway']    = 2;
-			$payload['viber_text'] = $text;
+			$payload['viber_text'] = $viber;
 			$payload['timeout']    = 3600;
 		} else {
 			$payload['gateway']        = 2;
 			$payload['backup_gateway'] = 1;
-			$payload['viber_text']     = $text;
+			$payload['viber_text']     = $viber;
 			$payload['sms_text']       = $text;
 			$payload['timeout']        = 3600;
 		}
@@ -101,8 +103,8 @@ class My_SMS_WC_Sender {
 	 * Send one message.
 	 *
 	 * @param string $phone   Raw or normalised phone number.
-	 * @param string $text    Message text.
-	 * @param array  $args    Options: marketing (bool), attempt (int), country (string).
+	 * @param string $text    SMS text (also the Viber text when no separate one is given).
+	 * @param array  $args    Options: marketing (bool), attempt (int), country (string), viber_text (string).
 	 * @return My_SMS_WC_Result
 	 */
 	public function send( $phone, $text, array $args = array() ) {
@@ -116,24 +118,46 @@ class My_SMS_WC_Sender {
 		);
 		$normal = My_SMS_WC_Phone::normalize( $phone, $args['country'] );
 		$text   = trim( (string) $text );
+		$viber  = isset( $args['viber_text'] ) ? trim( (string) $args['viber_text'] ) : '';
+		if ( '' === $viber ) {
+			$viber = $text;
+		}
 
 		if ( null === $normal ) {
 			return My_SMS_WC_Result::make( My_SMS_WC_Result::SKIPPED, 'invalid_phone', __( 'No valid Greek mobile number (69XXXXXXXX) is available.', 'my-sms-gr' ) );
 		}
-		if ( '' === $text ) {
-			return My_SMS_WC_Result::make( My_SMS_WC_Result::SKIPPED, 'empty_message', __( 'The message is empty.', 'my-sms-gr' ) );
-		}
 
-		$length = function_exists( 'mb_strlen' ) ? mb_strlen( $text ) : strlen( $text );
-		if ( $length > My_SMS_WC_Counter::max_length( (bool) $args['marketing'] ) ) {
-			return My_SMS_WC_Result::make( My_SMS_WC_Result::FAILED, 'too_long', __( 'The message is longer than the 1000 character limit.', 'my-sms-gr' ) );
+		$used = array();
+		if ( 'viber' !== $this->channel ) {
+			$used[] = $text;
+		}
+		if ( 'sms' !== $this->channel ) {
+			$used[] = $viber;
+		}
+		$max = My_SMS_WC_Counter::max_length( (bool) $args['marketing'] );
+		foreach ( $used as $candidate ) {
+			if ( '' === $candidate ) {
+				return My_SMS_WC_Result::make( My_SMS_WC_Result::SKIPPED, 'empty_message', __( 'The message is empty.', 'my-sms-gr' ) );
+			}
+			$length = function_exists( 'mb_strlen' ) ? mb_strlen( $candidate ) : strlen( $candidate );
+			if ( $length > $max ) {
+				return My_SMS_WC_Result::make(
+					My_SMS_WC_Result::FAILED,
+					'too_long',
+					sprintf(
+						/* translators: %d: character limit for this kind of message. */
+						__( 'The message is longer than the %d character limit.', 'my-sms-gr' ),
+						$max
+					)
+				);
+			}
 		}
 
 		if ( $this->sender_id <= 0 ) {
 			$this->sender_id = $this->client->default_sender_id();
 		}
 
-		$result = $this->client->send( $this->build_payload( $normal, $text, (bool) $args['marketing'] ) );
+		$result = $this->client->send( $this->build_payload( $normal, $text, (bool) $args['marketing'], $viber ) );
 
 		if ( My_SMS_WC_Result::DUPLICATE === $result->outcome && (int) $args['attempt'] > 1 ) {
 			$result->outcome     = My_SMS_WC_Result::SENT;

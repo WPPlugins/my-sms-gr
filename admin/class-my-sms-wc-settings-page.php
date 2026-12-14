@@ -396,8 +396,20 @@ class My_SMS_WC_Settings_Page {
 							<input type="checkbox" id="my-sms-wc-en-<?php echo esc_attr( $slug ); ?>" name="<?php echo esc_attr( $option ); ?>[<?php echo esc_attr( $slug ); ?>][enabled]" value="1" <?php checked( $config['enabled'] ); ?> />
 						</td>
 						<td>
-							<textarea class="large-text my-sms-wc-message" rows="3" data-counter="1" name="<?php echo esc_attr( $option ); ?>[<?php echo esc_attr( $slug ); ?>][message]"><?php echo esc_textarea( $config['message'] ); ?></textarea>
-							<span class="my-sms-wc-counter" aria-live="polite"></span>
+							<?php
+							self::render_message_fields(
+								'my-sms-wc-msg-' . $slug,
+								array(
+									'sms'   => $option . '[' . $slug . '][message]',
+									'viber' => $option . '[' . $slug . '][viber_message]',
+								),
+								array(
+									'sms'   => $config['message'],
+									'viber' => $config['viber_message'],
+								),
+								3
+							);
+							?>
 							<?php if ( ! empty( $languages ) ) : ?>
 								<details class="my-sms-wc-translations">
 									<summary>
@@ -406,16 +418,29 @@ class My_SMS_WC_Settings_Page {
 											sprintf(
 												/* translators: %d: number of languages with a translation. */
 												__( 'Translations (%d filled)', 'my-sms-gr' ),
-												count( array_intersect_key( $config['translations'], $languages ) )
+												count( array_intersect_key( $config['translations'] + $config['viber_translations'], $languages ) )
 											)
 										);
 										?>
 									</summary>
 									<?php foreach ( $languages as $code => $language_label ) : ?>
 										<div class="my-sms-wc-translation">
-											<label for="my-sms-wc-tr-<?php echo esc_attr( $slug . '-' . $code ); ?>"><?php echo esc_html( $language_label . ' (' . $code . ')' ); ?></label>
-											<textarea id="my-sms-wc-tr-<?php echo esc_attr( $slug . '-' . $code ); ?>" class="large-text my-sms-wc-message" rows="2" data-counter="1" name="<?php echo esc_attr( $option ); ?>[<?php echo esc_attr( $slug ); ?>][translations][<?php echo esc_attr( $code ); ?>]" placeholder="<?php esc_attr_e( 'Empty: the main message is used.', 'my-sms-gr' ); ?>"><?php echo esc_textarea( isset( $config['translations'][ $code ] ) ? $config['translations'][ $code ] : '' ); ?></textarea>
-											<span class="my-sms-wc-counter" aria-live="polite"></span>
+											<strong><?php echo esc_html( $language_label . ' (' . $code . ')' ); ?></strong>
+											<?php
+											self::render_message_fields(
+												'my-sms-wc-tr-' . $slug . '-' . $code,
+												array(
+													'sms' => $option . '[' . $slug . '][translations][' . $code . ']',
+													'viber' => $option . '[' . $slug . '][viber_translations][' . $code . ']',
+												),
+												array(
+													'sms' => isset( $config['translations'][ $code ] ) ? $config['translations'][ $code ] : '',
+													'viber' => isset( $config['viber_translations'][ $code ] ) ? $config['viber_translations'][ $code ] : '',
+												),
+												2,
+												__( 'Empty: the main message is used.', 'my-sms-gr' )
+											);
+											?>
 										</div>
 									<?php endforeach; ?>
 								</details>
@@ -438,6 +463,41 @@ class My_SMS_WC_Settings_Page {
 	}
 
 	/**
+	 * Print the text fields of one message for the configured channel.
+	 *
+	 * Viber channel: the Viber text. SMS channel: the SMS text. Viber with SMS
+	 * fallback: both, Viber first. Each field has its own counter.
+	 *
+	 * @param string               $id          Id prefix.
+	 * @param array<string,string> $names       Field names, keys sms and viber.
+	 * @param array<string,string> $values      Field values, keys sms and viber.
+	 * @param int                  $rows        Textarea rows.
+	 * @param string               $placeholder Placeholder text.
+	 * @return void
+	 */
+	public static function render_message_fields( $id, array $names, array $values, $rows = 3, $placeholder = '' ) {
+		$fields = array();
+		if ( My_SMS_WC_Settings::uses_viber() ) {
+			$fields['viber'] = __( 'Viber text', 'my-sms-gr' );
+		}
+		if ( My_SMS_WC_Settings::uses_sms() ) {
+			$fields['sms'] = __( 'SMS text', 'my-sms-gr' );
+		}
+		$both = 2 === count( $fields );
+		echo '<div class="my-sms-wc-msgset">';
+		foreach ( $fields as $kind => $label ) {
+			?>
+			<p class="my-sms-wc-field my-sms-wc-field-<?php echo esc_attr( $kind ); ?>">
+				<label for="<?php echo esc_attr( $id . '-' . $kind ); ?>" class="<?php echo $both ? 'my-sms-wc-field-label' : 'screen-reader-text'; ?>"><?php echo esc_html( $label ); ?></label>
+				<textarea id="<?php echo esc_attr( $id . '-' . $kind ); ?>" class="large-text my-sms-wc-message" rows="<?php echo esc_attr( (string) $rows ); ?>" data-counter="1" data-channel="<?php echo esc_attr( $kind ); ?>" name="<?php echo esc_attr( $names[ $kind ] ); ?>"<?php echo '' !== $placeholder ? ' placeholder="' . esc_attr( $placeholder ) . '"' : ''; ?>><?php echo esc_textarea( $values[ $kind ] ); ?></textarea>
+				<span class="my-sms-wc-counter" aria-live="polite"></span>
+			</p>
+			<?php
+		}
+		echo '</div>';
+	}
+
+	/**
 	 * Render the settings of one customer message that is not tied to a status.
 	 *
 	 * @param string                                 $event     Event key.
@@ -455,8 +515,20 @@ class My_SMS_WC_Settings_Page {
 		<p>
 			<label><input type="checkbox" name="<?php echo esc_attr( $option ); ?>[<?php echo esc_attr( $event ); ?>][enabled]" value="1" <?php checked( $config['enabled'] ); ?> /> <?php esc_html_e( 'Enabled', 'my-sms-gr' ); ?></label>
 		</p>
-		<textarea class="large-text my-sms-wc-message" rows="3" data-counter="1" name="<?php echo esc_attr( $option ); ?>[<?php echo esc_attr( $event ); ?>][message]"><?php echo esc_textarea( $config['message'] ); ?></textarea>
-		<span class="my-sms-wc-counter" aria-live="polite"></span>
+		<?php
+		self::render_message_fields(
+			'my-sms-wc-msg-' . $event,
+			array(
+				'sms'   => $option . '[' . $event . '][message]',
+				'viber' => $option . '[' . $event . '][viber_message]',
+			),
+			array(
+				'sms'   => $config['message'],
+				'viber' => $config['viber_message'],
+			),
+			3
+		);
+		?>
 		<?php if ( ! empty( $languages ) ) : ?>
 			<details class="my-sms-wc-translations">
 				<summary>
@@ -465,16 +537,29 @@ class My_SMS_WC_Settings_Page {
 						sprintf(
 							/* translators: %d: number of languages with a translation. */
 							__( 'Translations (%d filled)', 'my-sms-gr' ),
-							count( array_intersect_key( $config['translations'], $languages ) )
+							count( array_intersect_key( $config['translations'] + $config['viber_translations'], $languages ) )
 						)
 					);
 					?>
 				</summary>
 				<?php foreach ( $languages as $code => $language_label ) : ?>
 					<div class="my-sms-wc-translation">
-						<label for="my-sms-wc-tr-<?php echo esc_attr( $event . '-' . $code ); ?>"><?php echo esc_html( $language_label . ' (' . $code . ')' ); ?></label>
-						<textarea id="my-sms-wc-tr-<?php echo esc_attr( $event . '-' . $code ); ?>" class="large-text my-sms-wc-message" rows="2" data-counter="1" name="<?php echo esc_attr( $option ); ?>[<?php echo esc_attr( $event ); ?>][translations][<?php echo esc_attr( $code ); ?>]" placeholder="<?php esc_attr_e( 'Empty: the main message is used.', 'my-sms-gr' ); ?>"><?php echo esc_textarea( isset( $config['translations'][ $code ] ) ? $config['translations'][ $code ] : '' ); ?></textarea>
-						<span class="my-sms-wc-counter" aria-live="polite"></span>
+						<strong><?php echo esc_html( $language_label . ' (' . $code . ')' ); ?></strong>
+						<?php
+						self::render_message_fields(
+							'my-sms-wc-tr-' . $event . '-' . $code,
+							array(
+								'sms'   => $option . '[' . $event . '][translations][' . $code . ']',
+								'viber' => $option . '[' . $event . '][viber_translations][' . $code . ']',
+							),
+							array(
+								'sms'   => isset( $config['translations'][ $code ] ) ? $config['translations'][ $code ] : '',
+								'viber' => isset( $config['viber_translations'][ $code ] ) ? $config['viber_translations'][ $code ] : '',
+							),
+							2,
+							__( 'Empty: the main message is used.', 'my-sms-gr' )
+						);
+						?>
 					</div>
 				<?php endforeach; ?>
 			</details>
@@ -509,8 +594,20 @@ class My_SMS_WC_Settings_Page {
 				<p>
 					<label><input type="checkbox" name="<?php echo esc_attr( $option ); ?>[events][<?php echo esc_attr( $event ); ?>][enabled]" value="1" <?php checked( ! empty( $row['enabled'] ) ); ?> /> <?php esc_html_e( 'Enabled', 'my-sms-gr' ); ?></label>
 				</p>
-				<textarea class="large-text my-sms-wc-message" rows="2" data-counter="1" name="<?php echo esc_attr( $option ); ?>[events][<?php echo esc_attr( $event ); ?>][message]"><?php echo esc_textarea( $row['message'] ); ?></textarea>
-				<span class="my-sms-wc-counter" aria-live="polite"></span>
+				<?php
+				self::render_message_fields(
+					'my-sms-wc-admin-' . $event,
+					array(
+						'sms'   => $option . '[events][' . $event . '][message]',
+						'viber' => $option . '[events][' . $event . '][viber_message]',
+					),
+					array(
+						'sms'   => $row['message'],
+						'viber' => $row['viber_message'],
+					),
+					2
+				);
+				?>
 				<?php My_SMS_WC_Admin::chips( My_SMS_WC_Template::admin_variables( $event ) ); ?>
 			<?php endforeach; ?>
 			<?php submit_button(); ?>
